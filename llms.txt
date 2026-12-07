@@ -1,0 +1,31 @@
+# Zeu Tech — Instalação e Manutenção
+
+> Especialistas em segurança eletrônica e conectividade para residências e empresas. Atendimento ágil, acabamento profissional e configuração de acesso remoto pelo celular.
+
+## Sobre o site
+- Site oficial: https://zeutech.com.br/
+- WhatsApp / Telefone: (88) 9 9964-8656 (https://wa.me/5588999648656)
+- Instagram: @zeu_tech (https://instagram.com/zeu_tech)
+
+## Área de Atendimento (Ceará)
+- Limoeiro do Norte
+- Tabuleiro do Norte
+- Morada Nova
+- São João do Aruaru
+- Alto Santo
+- Jaguaribara
+
+## Serviços Principais
+- **Câmeras de Segurança (CFTV):** Câmeras Full HD / 4K, câmeras IP, visão noturna colorida (Full Color) e acesso remoto via aplicativo.
+- **Cerca Elétrica e Concertina:** Hastes reforçadas, fio de aço inox, concertina simples, dupla ou flat, com controle remoto e aviso no app.
+- **Interfones e Vídeo Porteiro:** Vídeo porteiro com tela e Wi-Fi, acionamento de fechadura elétrica e interfonia residencial e predial.
+- **Alarmes Residenciais e Comerciais:** Sensores com e sem fio, arme e desarme pelo aplicativo e bateria interna contra falta de energia.
+- **Redes e Conectividade Wi-Fi:** Cabeamento estruturado, roteadores, pontos de acesso e otimização de sinal Wi-Fi.
+
+## Seções da Página
+- [Início](https://zeutech.com.br/#inicio)
+- [Serviços](https://zeutech.com.br/#servicos)
+- [Equipamentos](https://zeutech.com.br/#equipamentos)
+- [Valores Estimativos](https://zeutech.com.br/#valores)
+- [Simulador de Orçamento](https://zeutech.com.br/#simulador)
+- [Dúvidas Frequentes](https://zeutech.com.br/#duvidas)

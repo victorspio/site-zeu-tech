@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    background-color: #030a18;
+    color: #f8fafc;
+    overflow-x: hidden;
+}
+
+/* Fundo com malha tecnológica sutil */
+.bg-tech-grid {
+    background-image: 
+        radial-gradient(circle at 15% 15%, rgba(0, 136, 255, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 85% 30%, rgba(0, 210, 255, 0.10) 0%, transparent 40%),
+        linear-gradient(rgba(0, 210, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 210, 255, 0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+}
+
+/* Glassmorphism */
+.glass-card {
+    background: rgba(7, 22, 48, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 210, 255, 0.18);
+}
+
+.glass-card:hover {
+    border-color: rgba(0, 210, 255, 0.45);
+}
+
+/* Texto em degradê ciano */
+.text-gradient-cyan {
+    background: linear-gradient(90deg, #00d2ff 0%, #38bdf8 50%, #0088ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Animação de entrada ao rolar */
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+}
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Estilização do range slider no simulador */
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: rgba(0, 210, 255, 0.2);
+    height: 8px;
+    border-radius: 999px;
+    outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #00d2ff;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(0, 210, 255, 0.8);
+    border: 2px solid #ffffff;
+    transition: transform 0.15s ease;
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+}
+
+/* Pulso do status ao vivo */
+@keyframes pulse-ring {
+    0% { transform: scale(0.8); opacity: 0.8; }
+    100% { transform: scale(2.2); opacity: 0; }
+}
+.pulse-dot::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background-color: #22c55e;
+    animation: pulse-ring 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}

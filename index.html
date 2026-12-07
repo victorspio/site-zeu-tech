@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zeu Tech — Segurança Eletrônica e Redes em Limoeiro do Norte e Vale do Jaguaribe (CE)</title>
+    <meta name="description"
+        content="Instalação e manutenção de câmeras de segurança CFTV, cerca elétrica, alarmes, interfones e redes Wi-Fi em Limoeiro do Norte, Tabuleiro do Norte, Morada Nova, São João do Aruaru, Alto Santo e Jaguaribara (CE).">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#030a18">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <!-- Canonical (atualize com o domínio final do cliente) -->
+    <link rel="canonical" href="https://zeutech.com.br/">
+
+    <!-- Open Graph / WhatsApp / Redes Sociais -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Zeu Tech">
+    <meta property="og:title" content="Zeu Tech — Segurança Eletrônica e Redes no Vale do Jaguaribe (CE)">
+    <meta property="og:description"
+        content="Câmeras CFTV, cerca elétrica, alarmes, interfones e redes Wi-Fi em Limoeiro do Norte, Tabuleiro do Norte, Morada Nova, São João do Aruaru, Alto Santo e Jaguaribara.">
+    <meta property="og:url" content="https://zeutech.com.br/">
+    <meta property="og:image" content="https://zeutech.com.br/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Zeu Tech — Instalação e Manutenção de Segurança Eletrônica e Redes no Ceará">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Zeu Tech — Segurança Eletrônica e Redes no Vale do Jaguaribe (CE)">
+    <meta name="twitter:description"
+        content="Câmeras CFTV, cerca elétrica, alarmes, interfones e redes Wi-Fi em Limoeiro do Norte, Tabuleiro do Norte, Morada Nova, São João do Aruaru, Alto Santo e Jaguaribara.">
+    <meta name="twitter:image" content="https://zeutech.com.br/og-image.jpg">
+
+    <!-- Dados Estruturados (SEO Local) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "Zeu Tech — Instalação e Manutenção",
+      "description": "Especialistas em segurança eletrônica e conectividade: câmeras de segurança CFTV, cerca elétrica, alarmes, interfones, vídeo porteiro e redes Wi-Fi no Ceará.",
+      "url": "https://zeutech.com.br/",
+      "image": "https://zeutech.com.br/og-image.jpg",
+      "telephone": "+55-88-99964-8656",
+      "priceRange": "$$",
+      "address": {
+        "@type": "PostalAddress",
+        "addressRegion": "CE",
+        "addressCountry": "BR"
+      },
+      "areaServed": [
+        { "@type": "City", "name": "Limoeiro do Norte" },
+        { "@type": "City", "name": "Tabuleiro do Norte" },
+        { "@type": "City", "name": "Morada Nova" },
+        { "@type": "City", "name": "São João do Aruaru" },
+        { "@type": "City", "name": "Alto Santo" },
+        { "@type": "City", "name": "Jaguaribara" }
+      ],
+      "sameAs": [
+        "https://instagram.com/zeu_tech"
+      ]
+    }
+    </script>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS Compilado de Produção (Tailwind + Estilos Customizados) -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body
+    class="bg-zeu-dark text-slate-100 font-sans antialiased selection:bg-zeu-cyan selection:text-zeu-dark bg-tech-grid">
+
+    <!-- ==================== NOTIFICAÇÃO TOAST ==================== -->
+    <div id="toast"
+        class="fixed top-24 right-4 z-50 transform translate-x-[120%] transition-transform duration-300 ease-out max-w-sm">
+        <div class="glass-card rounded-2xl p-4 shadow-neon flex items-center gap-3 border-zeu-cyan/50">
+            <div class="w-9 h-9 rounded-xl bg-zeu-cyan/20 flex items-center justify-center text-zeu-cyan shrink-0">
+                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+            </div>
+            <div>
+                <p class="text-sm font-semibold text-white" id="toast-title">Item adicionado!</p>
+                <p class="text-xs text-slate-300" id="toast-msg">Atualizamos o simulador de orçamento.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 1. HEADER FIXO ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-zeu-dark/85 backdrop-blur-lg border-b border-zeu-cyan/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+
+                <!-- Logotipo Oficial Zeu Tech -->
+                <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+                    <img src="assets/img/logo-zeu-tech.png" alt="Logo Zeu Tech"
+                        class="h-12 w-auto shrink-0 object-contain transition-transform duration-300 group-hover:scale-105">
+                    <div class="leading-none">
+                        <span class="text-2xl sm:text-3xl font-black tracking-tight">
+                            <span class="text-gradient-cyan">Zeu</span><span class="text-white">Tech</span>
+                        </span>
+                        <span
+                            class="block text-[10px] sm:text-xs font-medium tracking-widest uppercase text-zeu-cyan/90 mt-0.5">Instalação
+                            e Manutenção</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+                    <a href="#inicio" class="hover:text-zeu-cyan transition-colors">Início</a>
+                    <a href="#servicos" class="hover:text-zeu-cyan transition-colors">Serviços</a>
+                    <a href="#equipamentos" class="hover:text-zeu-cyan transition-colors">Equipamentos</a>
+                    <a href="#valores" class="hover:text-zeu-cyan transition-colors">Valores</a>
+                    <a href="#simulador" class="hover:text-zeu-cyan transition-colors">Simulador</a>
+                    <a href="#duvidas" class="hover:text-zeu-cyan transition-colors">Dúvidas</a>
+                </nav>
+
+                <!-- Botão CTA WhatsApp Desktop + Botão Mobile -->
+                <div class="flex items-center gap-3">
+                    <a href="https://wa.me/5588999648656?text=Ol%C3%A1%20Zeu%20Tech!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento."
+                        target="_blank" rel="noopener noreferrer"
+                        class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-zeu-cyan to-zeu-blue text-zeu-dark font-bold text-sm shadow-neon hover:shadow-neon-strong hover:scale-[1.02] transition-all">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>WhatsApp</span>
+                    </a>
+
+                    <!-- Botão Menu Mobile -->
+                    <button id="mobile-menu-btn"
+                        class="lg:hidden p-2.5 rounded-xl glass-card text-zeu-cyan hover:bg-zeu-cyan/10 transition-colors"
+                        aria-label="Abrir menu">
+                        <i data-lucide="menu" class="w-6 h-6" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu"
+            class="hidden lg:hidden bg-zeu-navy/95 backdrop-blur-xl border-b border-zeu-cyan/20 px-4 pt-2 pb-6 space-y-2">
+            <a href="#inicio"
+                class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-zeu-cyan/10 hover:text-zeu-cyan font-medium">Início</a>
+            <a href="#servicos"
+                class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-zeu-cyan/10 hover:text-zeu-cyan font-medium">Serviços</a>
+            <a href="#equipamentos"
+                class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-zeu-cyan/10 hover:text-zeu-cyan font-medium">Equipamentos</a>
+            <a href="#valores"
+                class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-zeu-cyan/10 hover:text-zeu-cyan font-medium">Valores</a>
+            <a href="#simulador"
+                class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-zeu-cyan/10 hover:text-zeu-cyan font-medium">Simulador
+                de Orçamento</a>
+            <a href="#duvidas"
+                class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-zeu-cyan/10 hover:text-zeu-cyan font-medium">Dúvidas
+                Frequentes</a>
+            <div class="pt-2">
+                <a href="https://wa.me/5588999648656?text=Ol%C3%A1%20Zeu%20Tech!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento."
+                    target="_blank" rel="noopener noreferrer"
+                    class="w-full flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-gradient-to-r from-zeu-cyan to-zeu-blue text-zeu-dark font-bold shadow-neon">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    <span>Falar no WhatsApp: (88) 9 9964-8656</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== 2. HERO SECTION ==================== -->
+        <section id="inicio" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-12 items-center">
+
+                    <!-- Conteúdo Principal -->
+                    <div class="lg:col-span-7 space-y-7 reveal active">
+                        <div
+                            class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-card border-zeu-cyan/30 text-xs sm:text-sm font-medium text-zeu-cyan">
+                            <span class="relative flex h-2.5 w-2.5 pulse-dot">
+                                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
+                            </span>
+                            Atendimento Técnico Especializado • Residencial e Comercial
+                        </div>
+
+                        <h1
+                            class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.12]">
+                            Proteção Inteligente e <span class="text-gradient-cyan">Conectividade</span> para sua Casa
+                            ou Empresa
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
+                            Instalação limpa, equipamentos de alta tecnologia e manutenção confiável em câmeras CFTV,
+                            cercas elétricas, alarmes, interfones e redes Wi-Fi de alta performance. Atendimento em
+                            <strong class="text-white font-semibold">Limoeiro do Norte, Tabuleiro do Norte, Morada Nova,
+                                Alto Santo e Jaguaribara (CE)</strong>.
+                        </p>
+
+                        <!-- Botões de Ação -->
+                        <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                            <a href="#simulador"
+                                class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-gradient-to-r from-zeu-cyan to-zeu-blue text-zeu-dark font-extrabold text-base shadow-neon hover:shadow-neon-strong hover:-translate-y-0.5 transition-all">
+                                <i data-lucide="calculator" class="w-5 h-5"></i>
+                                <span>Simular Orçamento</span>
+                            </a>
+                            <a href="https://wa.me/5588999648656?text=Ol%C3%A1%20Zeu%20Tech!%20Vi%20o%20site%20e%20gostaria%20de%20conversar%20sobre%20seguran%C3%A7a%20eletr%C3%B4nica."
+                                target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl glass-card text-white font-bold text-base hover:bg-zeu-cyan/10 hover:border-zeu-cyan/60 transition-all">
+                                <i data-lucide="message-circle" class="w-5 h-5 text-zeu-cyan"></i>
+                                <span>Falar no WhatsApp</span>
+                            </a>
+                        </div>
+
+                        <!-- Selos de Confiança -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+                            <div class="flex items-center gap-3 p-3.5 rounded-2xl glass-card">
+                                <div
+                                    class="w-10 h-10 rounded-xl bg-zeu-cyan/15 flex items-center justify-center text-zeu-cyan shrink-0">
+                                    <i data-lucide="shield-check" class="w-5 h-5"></i>
+                                </div>
+                                <span class="text-sm font-semibold text-slate-200">Garantia na Instalação</span>
+                            </div>
+                            <div class="flex items-center gap-3 p-3.5 rounded-2xl glass-card">
+                                <div
+                                    class="w-10 h-10 rounded-xl bg-zeu-cyan/15 flex items-center justify-center text-zeu-cyan shrink-0">
+                                    <i data-lucide="smartphone" class="w-5 h-5"></i>
+                                </div>
+                                <span class="text-sm font-semibold text-slate-200">Acesso pelo Celular</span>
+                            </div>
+                            <div class="flex items-center gap-3 p-3.5 rounded-2xl glass-card">
+                                <div
+                                    class="w-10 h-10 rounded-xl bg-zeu-cyan/15 flex items-center justify-center text-zeu-cyan shrink-0">
+                                    <i data-lucide="zap" class="w-5 h-5"></i>
+                                </div>
+                                <span class="text-sm font-semibold text-slate-200">Atendimento Ágil</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Painel Visual Tecnológico (Simulação de Central de Monitoramento) -->
+                    <div class="lg:col-span-5 reveal active">
+                        <div class="relative rounded-3xl glass-card p-6 shadow-neon border-zeu-cyan/30">
+                            <!-- Cabeçalho do Painel -->
+                            <div class="flex items-center justify-between pb-4 mb-5 border-b border-zeu-cyan/15">
+                                <div class="flex items-center gap-2.5">
+                                    <i data-lucide="radar" class="w-5 h-5 text-zeu-cyan"></i>
+                                    <span class="text-sm font-bold text-white tracking-wide">CENTRAL ZEU TECH</span>
+                                </div>
+                                <span
+                                    class="px-2.5 py-1 rounded-full bg-green-500/20 text-green-400 text-xs font-bold flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                                    SISTEMA ATIVO
+                                </span>
+                            </div>
+
+                            <!-- Grade de Câmeras Simuladas -->
+                            <div class="grid grid-cols-2 gap-3 mb-5">
+                                <div
+                                    class="relative rounded-2xl bg-zeu-dark/90 border border-zeu-cyan/20 p-3.5 overflow-hidden">
+                                    <div class="flex items-center justify-between text-[11px] text-slate-400 mb-3">
+                                        <span class="font-semibold text-zeu-cyan">CAM 01 • FACHADA</span>
+                                        <span class="text-red-400 font-bold">● REC</span>
+                                    </div>
+                                    <div
+                                        class="h-20 rounded-xl bg-gradient-to-br from-zeu-navy to-zeu-dark flex items-center justify-center border border-white/5">
+                                        <i data-lucide="cctv" class="w-9 h-9 text-zeu-cyan/70"></i>
+                                    </div>
+                                    <div class="mt-2 flex items-center justify-between text-[10px] text-slate-400">
+                                        <span>Full Color HD</span>
+                                        <span>24h Online</span>
+                                    </div>
+                                </div>
+
+                                <div
+                                    class="relative rounded-2xl bg-zeu-dark/90 border border-zeu-cyan/20 p-3.5 overflow-hidden">
+                                    <div class="flex items-center justify-between text-[11px] text-slate-400 mb-3">
+                                        <span class="font-semibold text-zeu-cyan">CAM 02 • GARAGEM</span>
+                                        <span class="text-red-400 font-bold">● REC</span>
+                                    </div>
+                                    <div
+                                        class="h-20 rounded-xl bg-gradient-to-br from-zeu-navy to-zeu-dark flex items-center justify-center border border-white/5">
+                                        <i data-lucide="video" class="w-9 h-9 text-zeu-cyan/70"></i>
+                                    </div>
+                                    <div class="mt-2 flex items-center justify-between text-[10px] text-slate-400">
+                                        <span>Visão Noturna</span>
+                                        <span>Detecção IA</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Status dos Módulos -->
+                            <div class="space-y-2.5">
+                                <div
+                                    class="flex items-center justify-between p-3 rounded-xl bg-zeu-dark/70 border border-white/5">
+                                    <div class="flex items-center gap-3">
+                                        <i data-lucide="zap" class="w-4 h-4 text-zeu-cyan"></i>
+                                        <span class="text-xs sm:text-sm font-medium text-slate-200">Cerca Elétrica
+                                            Perimetral</span>
+                                    </div>
+                                    <span class="text-xs font-bold text-green-400">Armada</span>
+                                </div>
+                                <div
+                                    class="flex items-center justify-between p-3 rounded-xl bg-zeu-dark/70 border border-white/5">
+                                    <div class="flex items-center gap-3">
+                                        <i data-lucide="bell-ring" class="w-4 h-4 text-zeu-cyan"></i>
+                                        <span class="text-xs sm:text-sm font-medium text-slate-200">Alarme &amp;
+                                            Sensores</span>
+                                    </div>
+                                    <span class="text-xs font-bold text-green-400">Protegido</span>
+                                </div>
+                                <div
+                                    class="flex items-center justify-between p-3 rounded-xl bg-zeu-dark/70 border border-white/5">
+                                    <div class="flex items-center gap-3">
+                                        <i data-lucide="wifi" class="w-4 h-4 text-zeu-cyan"></i>
+                                        <span class="text-xs sm:text-sm font-medium text-slate-200">Rede Wi-Fi
+                                            Mesh</span>
+                                    </div>
+                                    <span class="text-xs font-bold text-zeu-cyan">100% Sinal</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. SEÇÃO DE SERVIÇOS (5 PILARES) ==================== -->
+        <section id="servicos" class="py-20 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                    <span class="text-zeu-cyan font-bold text-xs sm:text-sm tracking-widest uppercase">Nossas
+                        Especialidades</span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">Soluções Completas em Segurança e
+                        Conectividade</h2>
+                    <p class="text-slate-400 mt-3 text-base">Atuamos desde o planejamento do projeto até a instalação,
+                        configuração no celular e manutenção preventiva ou corretiva.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Pilar 1 -->
+                    <div
+                        class="glass-card rounded-3xl p-7 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-neon reveal">
+                        <div
+                            class="w-14 h-14 rounded-2xl bg-gradient-to-br from-zeu-cyan/20 to-zeu-blue/20 border border-zeu-cyan/30 flex items-center justify-center text-zeu-cyan mb-6">
+                            <i data-lucide="cctv" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Câmera de Segurança</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-5">
+                            Monitoramento em alta definição (Full HD e 4K) com visão noturna colorida, gravação contínua
+                            e acesso ao vivo direto do seu smartphone.
+                        </p>
+                        <ul class="space-y-2 text-xs text-slate-400">
+                            <li class="flex items-center gap-2"><i data-lucide="check"
+                                    class="w-4 h-4 text-zeu-cyan"></i> CFTV Full HD / 4K e Câmeras IP</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check"
+                                    class="w-4 h-4 text-zeu-cyan"></i> Visão noturna colorida (Full Color)</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check"
+                                    class="w-4 h-4 text-zeu-cyan"></i> Acesso remoto pelo aplicativo</li>
+                        </ul>
+                    </div>
+
+                    <!-- Pilar 2 -->
+                    <div
+                        class="glass-card rounded-3xl p-7 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-neon reveal">
+                        <div
+                            class="w-14 h-14 rounded-2xl bg-gradient-to-br from-zeu-cyan/20 to-zeu-blue/20 border border-zeu-cyan/30 flex items-center justify-center text-zeu-cyan mb-6">
+                            <i data-lucide="zap" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Cerca Elétrica e Concertina</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-5">
+                            Barreira perimetral de alta dissuasão com choque pulsativo seguro, aço galvanizado
+                            resistente à ferrugem e disparo de sirene em caso de corte.
+                        </p>
+                        <ul class="space-y-2 text-xs text-slate-400">
+                            <li class="flex items-center gap-2"><i data-lucide="check"
+                                    class="w-4 h-4 text-zeu-cyan"></i> Hastes reforçadas e fio de aço inox</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check"
+                                    class="w-4 h-4 text-zeu-cyan"></i> Concertina simples, dupla ou flat</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check"
+                                    class="w-4 h-4 text-zeu-cyan"></i> Controle remoto e aviso no app</li>
+                        </ul>
+                    </div>
+
+                    <!-- Pilar 3 -->
+                    <div
+                        class="glass-card rounded-3xl p-7 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-neon reveal">
+                        <div
+                            class="w-14 h-14 rounded-2xl bg-gradient-to-br from-zeu-cyan/20 to-zeu-blue/20 border border-zeu-cyan/30 flex items-center justify-center text-zeu-cyan mb-6">
+                            <i data-lucide="door-open" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Interfone e Vídeo Porteiro</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-5">
+                            Controle quem entra no seu imóvel com praticidade. Atenda visitantes com áudio e vídeo e
+                            acione fechaduras elétricas até pelo celular.
+                        </p>
+                        <ul class="space-y-2 text-xs text-slate-400">
+                            <li class="flex items-center gap-2"><i data-lucide="check"
+                                    class="w-4 h-4 text-zeu-cyan"></i> Vídeo porteiro com tela e Wi-Fi</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check"
+                                    class="w-4 h-4 text-zeu-cyan"></i> Acionamento de fechadura elétrica</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check"
+                                    class="w-4 h-4 text-zeu-cyan"></i> Interfonia residencial e predial</li>
+                        </ul>
+                    </div>
+
+                    <!-- Pilar 4 -->
+                    <div
+                        class="glass-card rounded-3xl p-7 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-neon reveal">
+                        <div
+                            class="w-14 h-14 rounded-2xl bg-gradient-to-br from-zeu-cyan/20 to-zeu-blue/20 border border-zeu-cyan/30 flex items-center justify-center text-zeu-cyan mb-6">
+                            <i data-lucide="siren" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Alarme Monitorado</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-5">
+                            Sensores inteligentes de presença (inclusive função Pet) e abertura de portas/janelas,
+                            sirene de alta potência e notificações instantâneas no celular.
+                        </p>
+                        <ul class="space-y-2 text-xs text-slate-400">
+                            <li class="flex items-center gap-2"><i data-lucide="check"
+                                    class="w-4 h-4 text-zeu-cyan"></i> Sensores com e sem fio</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check"
+                                    class="w-4 h-4 text-zeu-cyan"></i> Arme e desarme pelo aplicativo</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check"
+                                    class="w-4 h-4 text-zeu-cyan"></i> Bateria interna contra falta de luz</li>
+                        </ul>
+                    </div>
+
+                    <!-- Pilar 5 -->
+                    <div
+                        class="glass-card rounded-3xl p-7 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-neon md:col-span-2 lg:col-span-2 reveal">
+                        <div class="flex flex-col md:flex-row md:items-center gap-6">
+                            <div class="flex-1">
+                                <div
+                                    class="w-14 h-14 rounded-2xl bg-gradient-to-br from-zeu-cyan/20 to-zeu-blue/20 border border-zeu-cyan/30 flex items-center justify-center text-zeu-cyan mb-6">
+                                    <i data-lucide="wifi" class="w-7 h-7"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-white mb-3">Redes e Internet</h3>
+                                <p class="text-slate-300 text-sm leading-relaxed mb-5">
+                                    Acabe com os pontos cegos de Wi-Fi. Projetamos e instalamos redes Wi-Fi Mesh,
+                                    cabeamento estruturado e roteadores corporativos para máxima estabilidade.
+                                </p>
+                            </div>
+                            <div class="flex-1 bg-zeu-dark/60 rounded-2xl p-5 border border-zeu-cyan/15 space-y-3">
+                                <div class="flex items-center gap-3 text-sm text-slate-200">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-zeu-cyan shrink-0"></i>
+                                    <span>Sistemas Wi-Fi Mesh para casas grandes</span>
+                                </div>
+                                <div class="flex items-center gap-3 text-sm text-slate-200">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-zeu-cyan shrink-0"></i>
+                                    <span>Cabeamento estruturado e organização de rack</span>
+                                </div>
+                                <div class="flex items-center gap-3 text-sm text-slate-200">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-zeu-cyan shrink-0"></i>
+                                    <span>Configuração de roteadores e pontos de acesso</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. CATÁLOGO DE EQUIPAMENTOS ==================== -->
+        <section id="equipamentos" class="py-20 bg-zeu-navy/40 border-y border-zeu-cyan/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-10 reveal">
+                    <span class="text-zeu-cyan font-bold text-xs sm:text-sm tracking-widest uppercase">Tecnologia de
+                        Ponta</span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">Equipamentos que Utilizamos</h2>
+                    <p class="text-slate-400 mt-3 text-base">Trabalhamos com marcas líderes no mercado brasileiro para
+                        garantir durabilidade, imagem nítida e suporte garantido.</p>
+                </div>
+
+                <!-- Abas de Filtro Interativas -->
+                <div class="flex flex-wrap justify-center gap-2.5 mb-12 reveal" id="product-filters">
+                    <button data-filter="todos"
+                        class="filter-btn active px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-zeu-cyan text-zeu-dark shadow-neon">
+                        Todos
+                    </button>
+                    <button data-filter="cameras"
+                        class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all glass-card text-slate-300 hover:text-white">
+                        Câmeras
+                    </button>
+                    <button data-filter="alarme"
+                        class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all glass-card text-slate-300 hover:text-white">
+                        Alarme
+                    </button>
+                    <button data-filter="perimetro"
+                        class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all glass-card text-slate-300 hover:text-white">
+                        Perímetro
+                    </button>
+                    <button data-filter="interfonia"
+                        class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all glass-card text-slate-300 hover:text-white">
+                        Interfonia
+                    </button>
+                    <button data-filter="redes"
+                        class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all glass-card text-slate-300 hover:text-white">
+                        Redes
+                    </button>
+                </div>
+
+                <!-- Grid de Produtos (Renderizado via JS) -->
+                <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Preenchido dinamicamente pelo JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. VALORES DE SERVIÇOS ==================== -->
+        <section id="valores" class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                    <span
+                        class="text-zeu-cyan font-bold text-xs sm:text-sm tracking-widest uppercase">Transparência</span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">Valores de Referência</h2>
+                    <p class="text-slate-400 mt-3 text-base">Confira nossos pacotes e serviços mais procurados com
+                        excelente custo-benefício.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Card 1 -->
+                    <div class="glass-card rounded-3xl p-7 flex flex-col justify-between reveal">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span
+                                    class="px-3 py-1 rounded-full bg-zeu-cyan/15 text-zeu-cyan text-xs font-bold">Manutenção</span>
+                                <i data-lucide="wrench" class="w-5 h-5 text-zeu-cyan"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">Manutenção e Visita Técnica</h3>
+                            <p class="text-slate-400 text-sm mt-2">Diagnóstico de falhas, troca de conectores,
+                                reconfiguração de app e ajustes gerais.</p>
+                            <div class="my-6">
+                                <span class="text-xs text-slate-400 uppercase font-semibold">A partir de</span>
+                                <div class="text-3xl font-black text-white mt-1">R$ 120<span
+                                        class="text-sm font-normal text-slate-400">,00</span></div>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/5588999648656?text=Ol%C3%A1%20Zeu%20Tech!%20Preciso%20agendar%20uma%20Visita%20T%C3%A9cnica%20/%20Manuten%C3%A7%C3%A3o."
+                            target="_blank" rel="noopener noreferrer"
+                            class="w-full py-3 rounded-xl glass-card border-zeu-cyan/30 text-center text-sm font-bold text-zeu-cyan hover:bg-zeu-cyan hover:text-zeu-dark transition-all">
+                            Agendar Visita
+                        </a>
+                    </div>
+
+                    <!-- Card 2 (Destaque) -->
+                    <div
+                        class="relative rounded-3xl p-7 bg-gradient-to-b from-zeu-card to-zeu-navy border-2 border-zeu-cyan shadow-neon flex flex-col justify-between reveal">
+                        <span
+                            class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-zeu-cyan text-zeu-dark text-xs font-black uppercase tracking-wider">
+                            Mais Procurado
+                        </span>
+                        <div>
+                            <div class="flex items-center justify-between mb-4 mt-1">
+                                <span class="px-3 py-1 rounded-full bg-zeu-cyan/20 text-zeu-cyan text-xs font-bold">CFTV
+                                    Completo</span>
+                                <i data-lucide="cctv" class="w-5 h-5 text-zeu-cyan"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">Kit Residencial 4 Câmeras</h3>
+                            <p class="text-slate-300 text-sm mt-2">4 câmeras HD/Full HD, DVR 4 canais, HD para gravação,
+                                fonte, cabeamento e instalação completa.</p>
+                            <div class="my-6">
+                                <span class="text-xs text-zeu-cyan uppercase font-semibold">Instalado a partir de</span>
+                                <div class="text-4xl font-black text-white mt-1">R$ 1.490<span
+                                        class="text-sm font-normal text-slate-400">,00</span></div>
+                            </div>
+                        </div>
+                        <a href="#simulador" onclick="selectSimulatorService('cameras')"
+                            class="w-full py-3.5 rounded-xl bg-gradient-to-r from-zeu-cyan to-zeu-blue text-center text-sm font-extrabold text-zeu-dark shadow-neon hover:shadow-neon-strong transition-all">
+                            Personalizar no Simulador
+                        </a>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="glass-card rounded-3xl p-7 flex flex-col justify-between reveal">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span
+                                    class="px-3 py-1 rounded-full bg-zeu-cyan/15 text-zeu-cyan text-xs font-bold">Perímetro</span>
+                                <i data-lucide="zap" class="w-5 h-5 text-zeu-cyan"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">Cerca Elétrica + Central</h3>
+                            <p class="text-slate-400 text-sm mt-2">Central de choque com controle, sirene, bateria,
+                                hastes, fio inox e placas de advertência.</p>
+                            <div class="my-6">
+                                <span class="text-xs text-slate-400 uppercase font-semibold">A partir de</span>
+                                <div class="text-3xl font-black text-white mt-1">R$ 650<span
+                                        class="text-sm font-normal text-slate-400">,00</span></div>
+                            </div>
+                        </div>
+                        <a href="#simulador" onclick="selectSimulatorService('cerca')"
+                            class="w-full py-3 rounded-xl glass-card border-zeu-cyan/30 text-center text-sm font-bold text-zeu-cyan hover:bg-zeu-cyan hover:text-zeu-dark transition-all">
+                            Simular Metragem
+                        </a>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="glass-card rounded-3xl p-7 flex flex-col justify-between reveal">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span
+                                    class="px-3 py-1 rounded-full bg-zeu-cyan/15 text-zeu-cyan text-xs font-bold">Acesso</span>
+                                <i data-lucide="door-open" class="w-5 h-5 text-zeu-cyan"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">Interfone / Vídeo Porteiro</h3>
+                            <p class="text-slate-400 text-sm mt-2">Instalação de porteiro eletrônico ou vídeo porteiro
+                                com integração à fechadura elétrica.</p>
+                            <div class="my-6">
+                                <span class="text-xs text-slate-400 uppercase font-semibold">Instalação a partir
+                                    de</span>
+                                <div class="text-3xl font-black text-white mt-1">R$ 280<span
+                                        class="text-sm font-normal text-slate-400">,00</span></div>
+                            </div>
+                        </div>
+                        <a href="#simulador" onclick="selectSimulatorService('interfone')"
+                            class="w-full py-3 rounded-xl glass-card border-zeu-cyan/30 text-center text-sm font-bold text-zeu-cyan hover:bg-zeu-cyan hover:text-zeu-dark transition-all">
+                            Simular Instalação
+                        </a>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="glass-card rounded-3xl p-7 flex flex-col justify-between md:col-span-2 reveal">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                            <div>
+                                <div class="flex items-center gap-3 mb-3">
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-zeu-cyan/15 text-zeu-cyan text-xs font-bold">Conectividade</span>
+                                    <i data-lucide="wifi" class="w-5 h-5 text-zeu-cyan"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-white">Configuração de Rede e Wi-Fi Mesh</h3>
+                                <p class="text-slate-400 text-sm mt-2 max-w-xl">Otimização de sinal Wi-Fi, instalação de
+                                    roteadores Mesh, passagem de cabo de rede e configuração segura para residências e
+                                    escritórios.</p>
+                            </div>
+                            <div class="shrink-0 md:text-right">
+                                <span class="text-xs text-slate-400 uppercase font-semibold">A partir de</span>
+                                <div class="text-3xl font-black text-white mt-1 mb-4">R$ 180<span
+                                        class="text-sm font-normal text-slate-400">,00</span></div>
+                                <a href="#simulador" onclick="selectSimulatorService('redes')"
+                                    class="inline-block px-6 py-3 rounded-xl glass-card border-zeu-cyan/30 text-sm font-bold text-zeu-cyan hover:bg-zeu-cyan hover:text-zeu-dark transition-all">
+                                    Simular Pontos de Rede
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Aviso de Valores Estimativos -->
+                <div
+                    class="mt-8 p-4 rounded-2xl bg-zeu-navy/80 border border-zeu-cyan/20 flex items-start sm:items-center gap-3 text-xs sm:text-sm text-slate-300 reveal">
+                    <i data-lucide="info" class="w-5 h-5 text-zeu-cyan shrink-0 mt-0.5 sm:mt-0"></i>
+                    <p><strong>Aviso Importante:</strong> Os valores exibidos acima são estimativos e podem variar
+                        conforme a metragem de cabeamento, estrutura do local, altura de instalação e modelos
+                        escolhidos. Todos os projetos passam por avaliação técnica transparente.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. SIMULADOR DE ORÇAMENTO INTERATIVO ==================== -->
+        <section id="simulador" class="py-20 bg-zeu-navy/50 border-y border-zeu-cyan/15">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                    <span class="text-zeu-cyan font-bold text-xs sm:text-sm tracking-widest uppercase">Orçamento
+                        Rápido</span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">Simulador de Orçamento Online</h2>
+                    <p class="text-slate-400 mt-3 text-base">Monte sua necessidade em segundos, veja uma estimativa
+                        imediata e envie direto para o nosso WhatsApp.</p>
+                </div>
+
+                <div class="glass-card rounded-3xl p-6 sm:p-10 shadow-neon border-zeu-cyan/30 reveal">
+                    <div class="grid lg:grid-cols-12 gap-8 items-start">
+
+                        <!-- Controles do Simulador -->
+                        <div class="lg:col-span-7 space-y-6">
+                            <!-- Passo 1: Escolher Serviço -->
+                            <div>
+                                <label class="block text-sm font-bold text-white mb-3">1. Escolha o serviço
+                                    desejado:</label>
+                                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="sim-service-buttons">
+                                    <button type="button" data-service="cameras"
+                                        class="sim-btn active p-3 rounded-xl border text-left transition-all bg-zeu-cyan/20 border-zeu-cyan text-white">
+                                        <i data-lucide="cctv" class="w-5 h-5 text-zeu-cyan mb-1.5"></i>
+                                        <span class="block text-xs font-bold">Câmeras CFTV</span>
+                                    </button>
+                                    <button type="button" data-service="cerca"
+                                        class="sim-btn p-3 rounded-xl border border-white/10 bg-zeu-dark/60 text-slate-300 hover:border-zeu-cyan/40 text-left transition-all">
+                                        <i data-lucide="zap" class="w-5 h-5 text-zeu-cyan mb-1.5"></i>
+                                        <span class="block text-xs font-bold">Cerca Elétrica</span>
+                                    </button>
+                                    <button type="button" data-service="alarme"
+                                        class="sim-btn p-3 rounded-xl border border-white/10 bg-zeu-dark/60 text-slate-300 hover:border-zeu-cyan/40 text-left transition-all">
+                                        <i data-lucide="siren" class="w-5 h-5 text-zeu-cyan mb-1.5"></i>
+                                        <span class="block text-xs font-bold">Alarme</span>
+                                    </button>
+                                    <button type="button" data-service="interfone"
+                                        class="sim-btn p-3 rounded-xl border border-white/10 bg-zeu-dark/60 text-slate-300 hover:border-zeu-cyan/40 text-left transition-all">
+                                        <i data-lucide="door-open" class="w-5 h-5 text-zeu-cyan mb-1.5"></i>
+                                        <span class="block text-xs font-bold">Interfone / Vídeo</span>
+                                    </button>
+                                    <button type="button" data-service="redes"
+                                        class="sim-btn p-3 rounded-xl border border-white/10 bg-zeu-dark/60 text-slate-300 hover:border-zeu-cyan/40 text-left transition-all col-span-2 sm:col-span-2">
+                                        <i data-lucide="wifi" class="w-5 h-5 text-zeu-cyan mb-1.5"></i>
+                                        <span class="block text-xs font-bold">Redes e Wi-Fi Mesh</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Passo 2: Quantidade -->
+                            <div class="p-5 rounded-2xl bg-zeu-dark/70 border border-white/10">
+                                <div class="flex items-center justify-between mb-3">
+                                    <label for="sim-qty" class="text-sm font-bold text-white" id="sim-qty-label">2.
+                                        Quantidade de Câmeras:</label>
+                                    <span class="px-3 py-1 rounded-lg bg-zeu-cyan/20 text-zeu-cyan font-black text-base"
+                                        id="sim-qty-value">4 unidades</span>
+                                </div>
+                                <input type="range" id="sim-qty" min="1" max="16" value="4" class="w-full">
+                                <div class="flex justify-between text-[11px] text-slate-400 mt-2">
+                                    <span id="sim-qty-min">1</span>
+                                    <span id="sim-qty-max">16</span>
+                                </div>
+                            </div>
+
+                            <!-- Passo 3: Equipamento -->
+                            <div>
+                                <label class="block text-sm font-bold text-white mb-3">3. Sobre os equipamentos:</label>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <label
+                                        class="cursor-pointer flex items-start gap-3 p-4 rounded-xl border border-zeu-cyan bg-zeu-cyan/10 transition-all"
+                                        id="opt-kit-label">
+                                        <input type="radio" name="equip-mode" value="kit" checked
+                                            class="mt-1 accent-zeu-cyan">
+                                        <div>
+                                            <span class="block text-sm font-bold text-white">Preciso do Kit
+                                                Completo</span>
+                                            <span class="block text-xs text-slate-300 mt-0.5">Equipamentos +
+                                                Instalação</span>
+                                        </div>
+                                    </label>
+                                    <label
+                                        class="cursor-pointer flex items-start gap-3 p-4 rounded-xl border border-white/10 bg-zeu-dark/60 transition-all"
+                                        id="opt-mao-label">
+                                        <input type="radio" name="equip-mode" value="mao" class="mt-1 accent-zeu-cyan">
+                                        <div>
+                                            <span class="block text-sm font-bold text-white">Já possuo
+                                                equipamento</span>
+                                            <span class="block text-xs text-slate-400 mt-0.5">Somente mão de obra</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Resumo e Botão WhatsApp -->
+                        <div
+                            class="lg:col-span-5 bg-zeu-dark/90 rounded-2xl p-6 border border-zeu-cyan/30 flex flex-col justify-between h-full">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-zeu-cyan">Resumo da
+                                    Simulação</span>
+                                <div class="mt-4 space-y-2.5 text-sm border-b border-white/10 pb-4">
+                                    <div class="flex justify-between">
+                                        <span class="text-slate-400">Serviço:</span>
+                                        <span class="font-semibold text-white" id="res-service">Câmeras CFTV</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-slate-400">Especificação:</span>
+                                        <span class="font-semibold text-white" id="res-qty">4 câmeras</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-slate-400">Modalidade:</span>
+                                        <span class="font-semibold text-white" id="res-mode">Kit Completo +
+                                            Instalação</span>
+                                    </div>
+                                    <div id="res-product-row" class="hidden justify-between pt-1">
+                                        <span class="text-slate-400">Ref. Produto:</span>
+                                        <span class="font-semibold text-zeu-cyan text-right max-w-[180px] truncate"
+                                            id="res-product"></span>
+                                    </div>
+                                </div>
+
+                                <div class="my-6 text-center">
+                                    <span class="text-xs text-slate-400 uppercase font-semibold">Investimento
+                                        Estimado</span>
+                                    <div class="text-3xl sm:text-4xl font-black text-gradient-cyan mt-1" id="res-price">
+                                        R$ 1.490</div>
+                                    <p class="text-[11px] text-slate-400 mt-1.5">*Valor aproximado sujeito à avaliação
+                                        técnica no local.</p>
+                                </div>
+                            </div>
+
+                            <a id="sim-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer"
+                                class="w-full py-4 px-5 rounded-xl bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-400 hover:to-emerald-500 text-white font-extrabold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-lg transition-all hover:scale-[1.02]">
+                                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                                <span>Enviar Orçamento no WhatsApp</span>
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 7. COMO FUNCIONA + DEPOIMENTOS ==================== -->
+        <section class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Como Funciona -->
+                <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                    <span class="text-zeu-cyan font-bold text-xs sm:text-sm tracking-widest uppercase">Processo
+                        Simples</span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">Como Funciona Nosso Atendimento</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
+                    <div class="glass-card rounded-3xl p-7 relative reveal">
+                        <span class="text-5xl font-black text-zeu-cyan/15 absolute top-5 right-6">01</span>
+                        <div
+                            class="w-12 h-12 rounded-2xl bg-zeu-cyan/15 text-zeu-cyan flex items-center justify-center mb-5">
+                            <i data-lucide="clipboard-check" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Diagnóstico Técnico</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">Avaliamos o seu imóvel para definir os
+                            melhores ângulos de câmera, pontos de rede e proteção perimetral sem desperdícios.</p>
+                    </div>
+
+                    <div class="glass-card rounded-3xl p-7 relative reveal">
+                        <span class="text-5xl font-black text-zeu-cyan/15 absolute top-5 right-6">02</span>
+                        <div
+                            class="w-12 h-12 rounded-2xl bg-zeu-cyan/15 text-zeu-cyan flex items-center justify-center mb-5">
+                            <i data-lucide="sparkles" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Instalação Limpa e Organizada</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">Cabeamento discreto, caixas de passagem bem
+                            acabadas, equipamentos configurados no seu celular e ambiente entregue limpo.</p>
+                    </div>
+
+                    <div class="glass-card rounded-3xl p-7 relative reveal">
+                        <span class="text-5xl font-black text-zeu-cyan/15 absolute top-5 right-6">03</span>
+                        <div
+                            class="w-12 h-12 rounded-2xl bg-zeu-cyan/15 text-zeu-cyan flex items-center justify-center mb-5">
+                            <i data-lucide="headphones" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Garantia e Suporte</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">Explicamos todo o uso dos aplicativos e
+                            oferecemos garantia nos serviços prestados e suporte rápido sempre que precisar.</p>
+                    </div>
+                </div>
+
+                <!-- Depoimentos -->
+                <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+                    <span class="text-zeu-cyan font-bold text-xs sm:text-sm tracking-widest uppercase">Quem Contrata
+                        Recomenda</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white mt-2">Avaliações de Clientes</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="glass-card rounded-3xl p-6 reveal">
+                        <div class="flex text-amber-400 gap-1 mb-3">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-sm text-slate-300 italic mb-5">"Instalaram 4 câmeras Full Color na minha casa.
+                            Fiquei impressionado com o capricho nos fios e a qualidade da imagem à noite no celular."
+                        </p>
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-10 h-10 rounded-full bg-zeu-cyan/20 text-zeu-cyan font-bold flex items-center justify-center text-sm">
+                                RC</div>
+                            <div>
+                                <p class="text-sm font-bold text-white">Rafael Costa</p>
+                                <p class="text-xs text-slate-400">Cliente Residencial</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-3xl p-6 reveal">
+                        <div class="flex text-amber-400 gap-1 mb-3">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-sm text-slate-300 italic mb-5">"Resolveram o problema do Wi-Fi na minha loja com
+                            rede Mesh e ainda revisaram toda a cerca elétrica. Atendimento pontual e preço justo."</p>
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-10 h-10 rounded-full bg-zeu-cyan/20 text-zeu-cyan font-bold flex items-center justify-center text-sm">
+                                AM</div>
+                            <div>
+                                <p class="text-sm font-bold text-white">Amanda Mendes</p>
+                                <p class="text-xs text-slate-400">Comerciante</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-3xl p-6 reveal">
+                        <div class="flex text-amber-400 gap-1 mb-3">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-sm text-slate-300 italic mb-5">"Coloquei vídeo porteiro com Wi-Fi e fechadura
+                            elétrica. Hoje atendo entregas mesmo estando fora de casa. Recomendo demais a Zeu Tech!"</p>
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-10 h-10 rounded-full bg-zeu-cyan/20 text-zeu-cyan font-bold flex items-center justify-center text-sm">
+                                FS</div>
+                            <div>
+                                <p class="text-sm font-bold text-white">Fernando Silva</p>
+                                <p class="text-xs text-slate-400">Cliente Residencial</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 8. FAQ INTERATIVO (ACORDEÃO) ==================== -->
+        <section id="duvidas" class="py-20 bg-zeu-navy/40 border-t border-zeu-cyan/10">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12 reveal">
+                    <span class="text-zeu-cyan font-bold text-xs sm:text-sm tracking-widest uppercase">Tire suas
+                        Dúvidas</span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">Perguntas Frequentes</h2>
+                </div>
+
+                <div class="space-y-3.5 reveal" id="faq-container">
+                    <!-- FAQ 1 -->
+                    <div class="faq-item glass-card rounded-2xl overflow-hidden">
+                        <button
+                            class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+                            <span class="font-bold text-white text-sm sm:text-base">Consigo ver as câmeras e controlar o
+                                alarme pelo celular?</span>
+                            <i data-lucide="chevron-down"
+                                class="w-5 h-5 text-zeu-cyan transition-transform duration-300 shrink-0"></i>
+                        </button>
+                        <div
+                            class="faq-content hidden px-6 pb-5 text-sm text-slate-300 leading-relaxed border-t border-white/5 pt-3">
+                            Sim! Todos os nossos sistemas modernos de CFTV, alarme, cerca elétrica e vídeo porteiro
+                            Wi-Fi podem ser configurados no seu smartphone (Android ou iOS), permitindo ver imagens ao
+                            vivo, puxar gravações e receber alertas de qualquer lugar do mundo.
+                        </div>
+                    </div>
+
+                    <!-- FAQ 2 -->
+                    <div class="faq-item glass-card rounded-2xl overflow-hidden">
+                        <button
+                            class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+                            <span class="font-bold text-white text-sm sm:text-base">Os equipamentos continuam
+                                funcionando se faltar energia?</span>
+                            <i data-lucide="chevron-down"
+                                class="w-5 h-5 text-zeu-cyan transition-transform duration-300 shrink-0"></i>
+                        </button>
+                        <div
+                            class="faq-content hidden px-6 pb-5 text-sm text-slate-300 leading-relaxed border-t border-white/5 pt-3">
+                            Centrais de alarme e cercas elétricas já contam com bateria selada interna que mantém o
+                            sistema ativo por várias horas sem energia. Para câmeras e internet, podemos incluir um
+                            nobreak dedicado no projeto para garantir funcionamento ininterrupto.
+                        </div>
+                    </div>
+
+                    <!-- FAQ 3 -->
+                    <div class="faq-item glass-card rounded-2xl overflow-hidden">
+                        <button
+                            class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+                            <span class="font-bold text-white text-sm sm:text-base">Vocês fazem manutenção em sistemas
+                                antigos instalados por terceiros?</span>
+                            <i data-lucide="chevron-down"
+                                class="w-5 h-5 text-zeu-cyan transition-transform duration-300 shrink-0"></i>
+                        </button>
+                        <div
+                            class="faq-content hidden px-6 pb-5 text-sm text-slate-300 leading-relaxed border-t border-white/5 pt-3">
+                            Com certeza! Realizamos manutenção corretiva e preventiva em câmeras com imagem chuviscada,
+                            cercas elétricas disparando em falso, interfones sem áudio, troca de baterias, HDs e
+                            reconfiguração de aplicativos.
+                        </div>
+                    </div>
+
+                    <!-- FAQ 4 -->
+                    <div class="faq-item glass-card rounded-2xl overflow-hidden">
+                        <button
+                            class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+                            <span class="font-bold text-white text-sm sm:text-base">Qual é a garantia dos serviços e
+                                equipamentos?</span>
+                            <i data-lucide="chevron-down"
+                                class="w-5 h-5 text-zeu-cyan transition-transform duration-300 shrink-0"></i>
+                        </button>
+                        <div
+                            class="faq-content hidden px-6 pb-5 text-sm text-slate-300 leading-relaxed border-t border-white/5 pt-3">
+                            Oferecemos garantia direta na mão de obra da instalação, além da garantia oficial de fábrica
+                            (geralmente de 1 ano) em todos os equipamentos fornecidos pela Zeu Tech.
+                        </div>
+                    </div>
+
+                    <!-- FAQ 5 -->
+                    <div class="faq-item glass-card rounded-2xl overflow-hidden">
+                        <button
+                            class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+                            <span class="font-bold text-white text-sm sm:text-base">Quais cidades do Ceará a Zeu Tech
+                                atende?</span>
+                            <i data-lucide="chevron-down"
+                                class="w-5 h-5 text-zeu-cyan transition-transform duration-300 shrink-0"></i>
+                        </button>
+                        <div
+                            class="faq-content hidden px-6 pb-5 text-sm text-slate-300 leading-relaxed border-t border-white/5 pt-3">
+                            Realizamos instalação e manutenção em Limoeiro do Norte, Tabuleiro do Norte, Morada Nova,
+                            Alto Santo e Jaguaribara (CE), atendendo residências, comércios, fazendas e empresas da
+                            região.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 9. CONTATO E RODAPÉ ==================== -->
+    <footer class="bg-zeu-dark border-t border-zeu-cyan/20 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+
+                <!-- Marca -->
+                <div class="lg:col-span-2 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <img src="assets/img/logo-zeu-tech.png" alt="Logo Zeu Tech"
+                            class="h-10 w-auto shrink-0 object-contain">
+                        <div>
+                            <span class="text-2xl font-black tracking-tight"><span
+                                    class="text-gradient-cyan">Zeu</span><span class="text-white">Tech</span></span>
+                            <span
+                                class="block text-[10px] font-medium tracking-widest uppercase text-zeu-cyan">Instalação
+                                e Manutenção</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 max-w-md leading-relaxed">
+                        Especialistas em segurança eletrônica e conectividade. Protegendo residências e empresas com
+                        tecnologia, acabamento impecável e atendimento ágil.
+                    </p>
+                    <p class="text-xs text-zeu-cyan/90 font-medium max-w-md">
+                        Atendimento no Ceará: Limoeiro do Norte, Tabuleiro do Norte, Morada Nova, Alto Santo e
+                        Jaguaribara.
+                    </p>
+                </div>
+
+                <!-- Navegação Rápida -->
+                <div>
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-white mb-4">Navegação</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#inicio" class="hover:text-zeu-cyan transition-colors">Início</a></li>
+                        <li><a href="#servicos" class="hover:text-zeu-cyan transition-colors">Serviços</a></li>
+                        <li><a href="#equipamentos" class="hover:text-zeu-cyan transition-colors">Equipamentos</a></li>
+                        <li><a href="#valores" class="hover:text-zeu-cyan transition-colors">Valores</a></li>
+                        <li><a href="#simulador" class="hover:text-zeu-cyan transition-colors">Simulador de
+                                Orçamento</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contato Direto -->
+                <div>
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-white mb-4">Fale Conosco</h4>
+                    <div class="space-y-3">
+                        <a href="https://wa.me/5588999648656?text=Ol%C3%A1%20Zeu%20Tech!%20Gostaria%20de%20um%20atendimento."
+                            target="_blank" rel="noopener noreferrer"
+                            class="flex items-center gap-3 p-3 rounded-xl glass-card hover:border-zeu-cyan/60 transition-all group">
+                            <div
+                                class="w-9 h-9 rounded-lg bg-green-500/20 text-green-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="phone" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <span class="block text-[11px] text-slate-400">WhatsApp / Telefone</span>
+                                <span
+                                    class="text-sm font-bold text-white group-hover:text-zeu-cyan transition-colors">(88)
+                                    9 9964-8656</span>
+                            </div>
+                        </a>
+
+                        <a href="https://instagram.com/zeu_tech" target="_blank" rel="noopener noreferrer"
+                            class="flex items-center gap-3 p-3 rounded-xl glass-card hover:border-zeu-cyan/60 transition-all group">
+                            <div
+                                class="w-9 h-9 rounded-lg bg-pink-500/20 text-pink-400 flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                                </svg>
+                            </div>
+                            <div>
+                                <span class="block text-[11px] text-slate-400">Instagram Oficial</span>
+                                <span
+                                    class="text-sm font-bold text-white group-hover:text-zeu-cyan transition-colors">@zeu_tech</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; <span id="current-year"></span> Zeu Tech — Instalação e Manutenção. Todos os direitos
+                    reservados.</p>
+                <p>Segurança Eletrônica • CFTV • Cercas • Alarmes • Redes</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== BOTÃO FLUTUANTE DO WHATSAPP ==================== -->
+    <a href="https://wa.me/5588999648656?text=Ol%C3%A1%20Zeu%20Tech!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento."
+        target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp"
+        class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-green-500 hover:bg-green-400 text-white flex items-center justify-center shadow-[0_0_25px_rgba(34,197,94,0.6)] hover:scale-110 transition-all">
+        <i data-lucide="message-circle" class="w-7 h-7"></i>
+    </a>
+
+    <!-- ==================== JAVASCRIPT INTERATIVO ==================== -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        // Inicializar ícones Lucide
+        lucide.createIcons();
+
+        // Ano atual no rodapé
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // ==================== MENU MOBILE ====================
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // ==================== NOTIFICAÇÃO TOAST ====================
+        let toastTimeout;
+        function showToast(title, msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('translate-x-[120%]');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-x-[120%]');
+            }, 3500);
+        }
+
+        // ==================== CATÁLOGO DE EQUIPAMENTOS ====================
+        const products = [
+            {
+                id: 1,
+                name: 'Câmera Intelbras Full Color VHD',
+                category: 'cameras',
+                simService: 'cameras',
+                badge: 'Visão Noturna Colorida',
+                icon: 'cctv',
+                specs: ['Resolução Full HD 1080p', 'Imagens coloridas mesmo no escuro', 'Proteção IP67 contra chuva e sol']
+            },
+            {
+                id: 2,
+                name: 'DVR Intelbras MHDX Multi HD',
+                category: 'cameras',
+                simService: 'cameras',
+                badge: 'Gravador Inteligente',
+                icon: 'hard-drive',
+                specs: ['Compatível com 5 tecnologias', 'Detecção inteligente de pessoas/veículos', 'Acesso rápido via app Intelbras iSIC Lite']
+            },
+            {
+                id: 3,
+                name: 'Central de Choque Intelbras ELC',
+                category: 'perimetro',
+                simService: 'cerca',
+                badge: 'Alta Voltagem Segura',
+                icon: 'zap',
+                specs: ['Tensão de saída ajustável até 18.000V', 'Monitoramento de corte e aterramento', 'Acionamento por controle e aplicativo']
+            },
+            {
+                id: 4,
+                name: 'Vídeo Porteiro Allo wT7 Wi-Fi',
+                category: 'interfonia',
+                simService: 'interfone',
+                badge: 'Atendimento no Celular',
+                icon: 'door-open',
+                specs: ['Tela touch 7" + acesso pelo app', 'Abertura de fechadura remota', 'Gravação de fotos e vídeos de visitantes']
+            },
+            {
+                id: 5,
+                name: 'Central de Alarme AMT 4010 Smart',
+                category: 'alarme',
+                simService: 'alarme',
+                badge: 'Proteção 24h',
+                icon: 'siren',
+                specs: ['Conexão via Ethernet, Wi-Fi ou Chip', 'Suporte a sensores com e sem fio', 'Notificações instantâneas no celular']
+            },
+            {
+                id: 6,
+                name: 'Roteador Wi-Fi Mesh Intelbras Twibi',
+                category: 'redes',
+                simService: 'redes',
+                badge: 'Sinal em Toda Casa',
+                icon: 'wifi',
+                specs: ['Cobertura ampliada sem quedas', 'Dual Band (2.4 GHz e 5 GHz)', 'Ideal para casas grandes e escritórios']
+            }
+        ];
+
+        const productsGrid = document.getElementById('products-grid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        function renderProducts(filter = 'todos') {
+            const filtered = filter === 'todos' ? products : products.filter(p => p.category === filter);
+            productsGrid.innerHTML = filtered.map(p => `
+                <div class="glass-card rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-neon">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-5">
+                            <span class="px-3 py-1 rounded-full bg-zeu-cyan/15 text-zeu-cyan text-[11px] font-bold uppercase tracking-wide">${p.badge}</span>
+                            <div class="w-10 h-10 rounded-xl bg-zeu-dark border border-zeu-cyan/20 flex items-center justify-center text-zeu-cyan">
+                                <i data-lucide="${p.icon}" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-3">${p.name}</h3>
+                        <ul class="space-y-2 mb-6">
+                            ${p.specs.map(spec => `
+                                <li class="flex items-start gap-2 text-xs text-slate-300">
+                                    <i data-lucide="check" class="w-4 h-4 text-zeu-cyan shrink-0 mt-0.5"></i>
+                                    <span>${spec}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                    <button type="button" onclick="includeProductInSimulator('${p.simService}', '${p.name}')"
+                            class="w-full py-3 rounded-xl bg-zeu-dark/80 hover:bg-zeu-cyan text-zeu-cyan hover:text-zeu-dark border border-zeu-cyan/30 font-bold text-sm transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                        <span>Incluir no Orçamento</span>
+                    </button>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-zeu-cyan', 'text-zeu-dark', 'shadow-neon', 'font-bold');
+                    b.classList.add('glass-card', 'text-slate-300', 'font-semibold');
+                });
+                btn.classList.remove('glass-card', 'text-slate-300', 'font-semibold');
+                btn.classList.add('bg-zeu-cyan', 'text-zeu-dark', 'shadow-neon', 'font-bold');
+                renderProducts(btn.dataset.filter);
+            });
+        });
+
+        renderProducts('todos');
+
+        // ==================== SIMULADOR DE ORÇAMENTO ====================
+        const simConfig = {
+            cameras: {
+                name: 'Câmeras CFTV',
+                label: '2. Quantidade de Câmeras:',
+                unitSingular: 'câmera',
+                unitPlural: 'câmeras',
+                min: 1, max: 16, defaultVal: 4,
+                kitBase: 550, kitPerUnit: 235,
+                maoBase: 150, maoPerUnit: 95
+            },
+            cerca: {
+                name: 'Cerca Elétrica',
+                label: '2. Metragem aproximada do muro:',
+                unitSingular: 'metro',
+                unitPlural: 'metros',
+                min: 10, max: 150, defaultVal: 30,
+                kitBase: 410, kitPerUnit: 8,
+                maoBase: 220, maoPerUnit: 5
+            },
+            alarme: {
+                name: 'Alarme Monitorado',
+                label: '2. Quantidade de Sensores:',
+                unitSingular: 'sensor',
+                unitPlural: 'sensores',
+                min: 1, max: 12, defaultVal: 4,
+                kitBase: 480, kitPerUnit: 95,
+                maoBase: 180, maoPerUnit: 45
+            },
+            interfone: {
+                name: 'Interfone / Vídeo Porteiro',
+                label: '2. Quantidade de Pontos Internos:',
+                unitSingular: 'ponto',
+                unitPlural: 'pontos',
+                min: 1, max: 6, defaultVal: 1,
+                kitBase: 420, kitPerUnit: 180,
+                maoBase: 200, maoPerUnit: 80
+            },
+            redes: {
+                name: 'Redes e Wi-Fi Mesh',
+                label: '2. Pontos de Rede / Roteadores:',
+                unitSingular: 'ponto',
+                unitPlural: 'pontos',
+                min: 1, max: 10, defaultVal: 2,
+                kitBase: 120, kitPerUnit: 240,
+                maoBase: 100, maoPerUnit: 80
+            }
+        };
+
+        let currentSimService = 'cameras';
+        let selectedProductName = '';
+
+        const simBtns = document.querySelectorAll('.sim-btn');
+        const simQtyInput = document.getElementById('sim-qty');
+        const simQtyLabel = document.getElementById('sim-qty-label');
+        const simQtyValue = document.getElementById('sim-qty-value');
+        const simQtyMin = document.getElementById('sim-qty-min');
+        const simQtyMax = document.getElementById('sim-qty-max');
+        const equipRadios = document.querySelectorAll('input[name="equip-mode"]');
+        const optKitLabel = document.getElementById('opt-kit-label');
+        const optMaoLabel = document.getElementById('opt-mao-label');
+
+        function updateSimulatorUI() {
+            const cfg = simConfig[currentSimService];
+            const qty = parseInt(simQtyInput.value, 10);
+            const mode = document.querySelector('input[name="equip-mode"]:checked').value;
+
+            const unitText = qty === 1 ? cfg.unitSingular : cfg.unitPlural;
+            simQtyValue.textContent = `${qty} ${unitText}`;
+
+            // Cálculo estimado
+            let total = mode === 'kit'
+                ? cfg.kitBase + (qty * cfg.kitPerUnit)
+                : cfg.maoBase + (qty * cfg.maoPerUnit);
+
+            const formattedPrice = total.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+
+            // Atualizar Resumo
+            document.getElementById('res-service').textContent = cfg.name;
+            document.getElementById('res-qty').textContent = `${qty} ${unitText}`;
+            document.getElementById('res-mode').textContent = mode === 'kit' ? 'Kit Completo + Instalação' : 'Somente Mão de Obra';
+            document.getElementById('res-price').textContent = formattedPrice;
+
+            const prodRow = document.getElementById('res-product-row');
+            if (selectedProductName) {
+                prodRow.classList.remove('hidden');
+                prodRow.classList.add('flex');
+                document.getElementById('res-product').textContent = selectedProductName;
+            } else {
+                prodRow.classList.add('hidden');
+                prodRow.classList.remove('flex');
+            }
+
+            // Montar mensagem do WhatsApp
+            let msg = `Olá Zeu Tech! Fiz uma simulação de orçamento no site:\n\n`;
+            msg += `• *Serviço:* ${cfg.name}\n`;
+            msg += `• *Quantidade:* ${qty} ${unitText}\n`;
+            msg += `• *Modalidade:* ${mode === 'kit' ? 'Preciso do Kit Completo + Instalação' : 'Já possuo equipamento (somente instalação)'}\n`;
+            if (selectedProductName) {
+                msg += `• *Equipamento de interesse:* ${selectedProductName}\n`;
+            }
+            msg += `• *Estimativa no site:* ${formattedPrice}\n\n`;
+            msg += `Gostaria de agendar uma avaliação técnica!`;
+
+            const waUrl = `https://wa.me/5588999648656?text=${encodeURIComponent(msg)}`;
+            document.getElementById('sim-whatsapp-btn').href = waUrl;
+        }
+
+        function selectSimulatorService(serviceKey, keepProduct = false) {
+            currentSimService = serviceKey;
+            if (!keepProduct) selectedProductName = '';
+
+            const cfg = simConfig[serviceKey];
+            simQtyLabel.textContent = cfg.label;
+            simQtyInput.min = cfg.min;
+            simQtyInput.max = cfg.max;
+            simQtyInput.value = cfg.defaultVal;
+            simQtyMin.textContent = cfg.min;
+            simQtyMax.textContent = cfg.max;
+
+            simBtns.forEach(btn => {
+                if (btn.dataset.service === serviceKey) {
+                    btn.classList.add('bg-zeu-cyan/20', 'border-zeu-cyan', 'text-white');
+                    btn.classList.remove('border-white/10', 'bg-zeu-dark/60', 'text-slate-300');
+                } else {
+                    btn.classList.remove('bg-zeu-cyan/20', 'border-zeu-cyan', 'text-white');
+                    btn.classList.add('border-white/10', 'bg-zeu-dark/60', 'text-slate-300');
+                }
+            });
+
+            updateSimulatorUI();
+        }
+
+        function includeProductInSimulator(serviceKey, productName) {
+            selectedProductName = productName;
+            selectSimulatorService(serviceKey, true);
+            showToast('Equipamento incluído!', `${productName} adicionado ao simulador.`);
+            document.getElementById('simulador').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        simBtns.forEach(btn => {
+            btn.addEventListener('click', () => selectSimulatorService(btn.dataset.service));
+        });
+
+        simQtyInput.addEventListener('input', updateSimulatorUI);
+
+        equipRadios.forEach(radio => {
+            radio.addEventListener('change', () => {
+                if (radio.value === 'kit') {
+                    optKitLabel.classList.add('border-zeu-cyan', 'bg-zeu-cyan/10');
+                    optKitLabel.classList.remove('border-white/10', 'bg-zeu-dark/60');
+                    optMaoLabel.classList.remove('border-zeu-cyan', 'bg-zeu-cyan/10');
+                    optMaoLabel.classList.add('border-white/10', 'bg-zeu-dark/60');
+                } else {
+                    optMaoLabel.classList.add('border-zeu-cyan', 'bg-zeu-cyan/10');
+                    optMaoLabel.classList.remove('border-white/10', 'bg-zeu-dark/60');
+                    optKitLabel.classList.remove('border-zeu-cyan', 'bg-zeu-cyan/10');
+                    optKitLabel.classList.add('border-white/10', 'bg-zeu-dark/60');
+                }
+                updateSimulatorUI();
+            });
+        });
+
+        // Inicializar simulador
+        selectSimulatorService('cameras');
+
+        // ==================== FAQ ACORDEÃO ====================
+        const faqTriggers = document.querySelectorAll('.faq-trigger');
+        faqTriggers.forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const content = trigger.nextElementSibling;
+                const icon = trigger.querySelector('svg');
+                const isOpen = !content.classList.contains('hidden');
+
+                // Fechar todos os outros
+                document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
+                document.querySelectorAll('.faq-trigger svg').forEach(i => i.classList.remove('rotate-180'));
+
+                if (!isOpen) {
+                    content.classList.remove('hidden');
+                    icon.classList.add('rotate-180');
+                }
+            });
+        });
+
+        // ==================== ANIMAÇÃO SUAVE AO ROLAR ====================
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" fill="none">
+  <rect width="140" height="140" rx="28" fill="#071630"/>
+  <rect x="2" y="2" width="136" height="136" rx="26" stroke="#00d2ff" stroke-opacity="0.35" stroke-width="2"/>
+  <defs>
+    <linearGradient id="wifiGrad" x1="20" y1="35" x2="120" y2="75" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00d2ff"/>
+      <stop offset="1" stop-color="#0088ff"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(0, 25)">
+    <path d="M35 30C45 18 57 12 70 12C83 12 95 18 105 30" stroke="url(#wifiGrad)" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M46 39C53 31 61 27 70 27C79 27 87 31 94 39" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+    <path d="M56 47C60 43 65 41 70 41C75 41 80 43 84 47" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+    <line x1="25" y1="64" x2="52" y2="64" stroke="#ffffff" stroke-width="3"/>
+    <line x1="88" y1="64" x2="115" y2="64" stroke="#ffffff" stroke-width="3"/>
+    <rect x="8" y="54" width="22" height="7" rx="3" fill="#e2e8f0"/>
+    <path d="M11 61H27C27 67 23.5 71 19 71C14.5 71 11 67 11 61Z" fill="#0f172a" stroke="#00d2ff" stroke-width="1.5"/>
+    <circle cx="19" cy="65" r="2.5" fill="#00d2ff"/>
+    <rect x="110" y="54" width="22" height="7" rx="3" fill="#e2e8f0"/>
+    <path d="M113 61H129C129 67 125.5 71 121 71C116.5 71 113 67 113 61Z" fill="#0f172a" stroke="#00d2ff" stroke-width="1.5"/>
+    <circle cx="121" cy="65" r="2.5" fill="#00d2ff"/>
+    <circle cx="70" cy="64" r="17" fill="#030a18" stroke="#00d2ff" stroke-width="3.5"/>
+    <circle cx="70" cy="64" r="11" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="28 8"/>
+    <circle cx="70" cy="64" r="3" fill="#00d2ff"/>
+    <line x1="70" y1="67" x2="70" y2="75" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+</svg>
