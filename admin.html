@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Admin — Zeu Tech</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#030a18">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="bg-zeu-dark text-slate-100 font-sans antialiased bg-tech-grid min-h-screen">
+
+    <!-- Toast de Notificação -->
+    <div id="admin-toast" class="fixed top-6 right-4 z-50 transform translate-x-[120%] transition-transform duration-300 ease-out max-w-sm">
+        <div class="glass-card rounded-2xl p-4 shadow-neon flex items-center gap-3 border-zeu-cyan/50">
+            <div id="admin-toast-icon" class="w-9 h-9 rounded-xl bg-zeu-cyan/20 flex items-center justify-center text-zeu-cyan shrink-0">
+                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+            </div>
+            <div>
+                <p class="text-sm font-semibold text-white" id="admin-toast-title">Salvo!</p>
+                <p class="text-xs text-slate-300" id="admin-toast-msg">Valores atualizados no site.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header Simples -->
+    <header class="bg-zeu-dark/90 backdrop-blur-lg border-b border-zeu-cyan/15 sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <img src="assets/img/logo-zeu-tech.png" alt="Logo Zeu Tech" class="h-11 w-auto shrink-0 object-contain">
+                <div class="leading-none">
+                    <span class="text-xl sm:text-2xl font-black tracking-tight">
+                        <span class="text-gradient-cyan">Zeu</span><span class="text-white">Tech</span>
+                    </span>
+                    <span class="block text-[10px] font-medium tracking-widest uppercase text-zeu-cyan/90 mt-0.5">Painel Administrativo</span>
+                </div>
+            </a>
+
+            <div class="flex items-center gap-3">
+                <a href="index.html" target="_blank" rel="noopener noreferrer"
+                   class="px-4 py-2 rounded-xl glass-card text-xs sm:text-sm font-semibold text-slate-200 hover:border-zeu-cyan/60 hover:text-zeu-cyan transition-all flex items-center gap-2">
+                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Ver Site</span>
+                </a>
+                <button id="btn-logout" type="button"
+                        class="hidden px-4 py-2 rounded-xl bg-red-500/15 border border-red-500/30 text-xs sm:text-sm font-semibold text-red-300 hover:bg-red-500/25 transition-all flex items-center gap-2">
+                    <i data-lucide="log-out" class="w-4 h-4"></i>
+                    <span>Sair</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+        <!-- Aviso se o Firebase ainda não foi configurado -->
+        <div id="setup-warning" class="hidden mb-8 p-5 rounded-2xl bg-amber-500/10 border border-amber-400/40 text-amber-200 text-sm space-y-2">
+            <div class="flex items-center gap-2 font-bold text-amber-300">
+                <i data-lucide="alert-triangle" class="w-5 h-5 shrink-0"></i>
+                <span>Firebase ainda não configurado</span>
+            </div>
+            <p class="text-xs sm:text-sm text-amber-100/90 leading-relaxed">
+                Para o login e o salvamento ao vivo funcionarem, cole as credenciais do seu projeto Firebase no arquivo
+                <code class="px-1.5 py-0.5 rounded bg-black/40 text-zeu-cyan">assets/js/firebase-config.js</code>,
+                ative <strong>Authentication (E-mail/Senha)</strong> e crie o banco <strong>Cloud Firestore</strong> com as regras de <code class="px-1.5 py-0.5 rounded bg-black/40 text-zeu-cyan">firestore.rules</code>.
+            </p>
+        </div>
+
+        <!-- Tela de Login -->
+        <section id="login-section" class="max-w-md mx-auto mt-8">
+            <div class="glass-card rounded-3xl p-8 shadow-neon border-zeu-cyan/30">
+                <div class="text-center mb-6">
+                    <div class="w-14 h-14 rounded-2xl bg-zeu-cyan/15 text-zeu-cyan flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="lock" class="w-7 h-7"></i>
+                    </div>
+                    <h1 class="text-2xl font-black text-white">Acesso do Administrador</h1>
+                    <p class="text-sm text-slate-400 mt-1">Entre para editar valores de serviços, simulador e equipamentos.</p>
+                </div>
+
+                <form id="login-form" class="space-y-4">
+                    <div>
+                        <label for="login-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">E-mail</label>
+                        <input id="login-email" type="email" required autocomplete="email" placeholder="admin@zeutech.com.br"
+                               class="w-full px-4 py-3 rounded-xl bg-zeu-dark/90 border border-white/15 text-white text-sm focus:outline-none focus:border-zeu-cyan">
+                    </div>
+                    <div>
+                        <label for="login-password" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Senha</label>
+                        <input id="login-password" type="password" required autocomplete="current-password" placeholder="••••••••"
+                               class="w-full px-4 py-3 rounded-xl bg-zeu-dark/90 border border-white/15 text-white text-sm focus:outline-none focus:border-zeu-cyan">
+                    </div>
+                    <p id="login-error" class="hidden text-xs text-red-400 bg-red-500/10 border border-red-500/30 rounded-xl px-3 py-2"></p>
+                    <button id="btn-login" type="submit"
+                            class="w-full py-3.5 rounded-xl bg-gradient-to-r from-zeu-cyan to-zeu-blue text-zeu-dark font-extrabold text-sm shadow-neon hover:shadow-neon-strong transition-all">
+                        Entrar no Painel
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Dashboard Admin -->
+        <section id="dashboard-section" class="hidden space-y-6">
+
+            <!-- Barra de Ações -->
+            <div class="glass-card rounded-3xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-black text-white">Configurar Valores e Serviços</h1>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
+                        Conectado como <span id="admin-user-email" class="text-zeu-cyan font-semibold"></span>. As alterações atualizam o site na hora.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                    <button id="btn-reset" type="button"
+                            class="px-4 py-2.5 rounded-xl glass-card border-white/15 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:border-white/40 transition-all">
+                        Restaurar Padrões
+                    </button>
+                    <button id="btn-save" type="button"
+                            class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-zeu-cyan to-zeu-blue text-zeu-dark font-extrabold text-xs sm:text-sm shadow-neon hover:shadow-neon-strong transition-all flex items-center gap-2">
+                        <i data-lucide="save" class="w-4 h-4"></i>
+                        <span>Salvar Alterações</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Abas -->
+            <div class="flex flex-wrap gap-2">
+                <button type="button" data-tab="cards" class="tab-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-zeu-cyan text-zeu-dark shadow-neon transition-all">
+                    Valores de Referência (Cards)
+                </button>
+                <button type="button" data-tab="simulador" class="tab-btn px-5 py-2.5 rounded-xl text-sm font-semibold glass-card text-slate-300 hover:text-white transition-all">
+                    Simulador de Orçamento
+                </button>
+                <button type="button" data-tab="produtos" class="tab-btn px-5 py-2.5 rounded-xl text-sm font-semibold glass-card text-slate-300 hover:text-white transition-all">
+                    Catálogo de Equipamentos
+                </button>
+            </div>
+
+            <!-- Aba 1: Cards de Valores -->
+            <div id="tab-cards" class="tab-panel grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+            <!-- Aba 2: Simulador -->
+            <div id="tab-simulador" class="tab-panel hidden space-y-5"></div>
+
+            <!-- Aba 3: Produtos -->
+            <div id="tab-produtos" class="tab-panel hidden space-y-5">
+                <div class="flex items-center justify-between">
+                    <p class="text-sm text-slate-400">Edite os equipamentos exibidos na vitrine do site.</p>
+                    <button id="btn-add-product" type="button"
+                            class="px-4 py-2.5 rounded-xl bg-zeu-cyan/15 border border-zeu-cyan/40 text-zeu-cyan text-xs sm:text-sm font-bold hover:bg-zeu-cyan hover:text-zeu-dark transition-all flex items-center gap-2">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        <span>Adicionar Equipamento</span>
+                    </button>
+                </div>
+                <div id="products-editor-list" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+            </div>
+
+        </section>
+    </main>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script type="module">
+        import { firebaseConfig, isFirebaseConfigured, DEFAULT_PRICING_DATA } from './assets/js/firebase-config.js';
+
+        lucide.createIcons();
+
+        const setupWarning = document.getElementById('setup-warning');
+        const loginSection = document.getElementById('login-section');
+        const dashboardSection = document.getElementById('dashboard-section');
+        const loginForm = document.getElementById('login-form');
+        const loginError = document.getElementById('login-error');
+        const btnLogin = document.getElementById('btn-login');
+        const btnLogout = document.getElementById('btn-logout');
+        const btnSave = document.getElementById('btn-save');
+        const btnReset = document.getElementById('btn-reset');
+        const btnAddProduct = document.getElementById('btn-add-product');
+        const adminUserEmail = document.getElementById('admin-user-email');
+
+        let workingData = structuredClone(DEFAULT_PRICING_DATA);
+        let auth = null;
+        let db = null;
+        let docRef = null;
+        let firestoreSetDoc = null;
+        let authSignOut = null;
+
+        function showToast(title, msg, isError = false) {
+            const toast = document.getElementById('admin-toast');
+            const iconBox = document.getElementById('admin-toast-icon');
+            document.getElementById('admin-toast-title').textContent = title;
+            document.getElementById('admin-toast-msg').textContent = msg;
+            iconBox.className = isError
+                ? 'w-9 h-9 rounded-xl bg-red-500/20 flex items-center justify-center text-red-400 shrink-0'
+                : 'w-9 h-9 rounded-xl bg-zeu-cyan/20 flex items-center justify-center text-zeu-cyan shrink-0';
+            toast.classList.remove('translate-x-[120%]');
+            setTimeout(() => toast.classList.add('translate-x-[120%]'), 3500);
+        }
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function renderCardsEditor() {
+            const container = document.getElementById('tab-cards');
+            container.innerHTML = workingData.cards.map((card, idx) => `
+                <div class="glass-card rounded-2xl p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-zeu-cyan">${escapeHtml(card.badge)}</span>
+                        <span class="text-xs text-slate-500">ID: ${escapeHtml(card.id)}</span>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Título do Serviço</label>
+                        <input type="text" data-card-idx="${idx}" data-field="title" value="${escapeHtml(card.title)}"
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-zeu-dark/90 border border-white/15 text-white text-sm focus:outline-none focus:border-zeu-cyan">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Descrição</label>
+                        <textarea rows="2" data-card-idx="${idx}" data-field="description"
+                                  class="w-full px-3.5 py-2.5 rounded-xl bg-zeu-dark/90 border border-white/15 text-white text-sm focus:outline-none focus:border-zeu-cyan">${escapeHtml(card.description)}</textarea>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Valor Inicial (R$)</label>
+                        <input type="number" step="1" min="0" data-card-idx="${idx}" data-field="price" value="${Number(card.price) || 0}"
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-zeu-dark/90 border border-white/15 text-zeu-cyan font-bold text-base focus:outline-none focus:border-zeu-cyan">
+                    </div>
+                </div>
+            `).join('');
+
+            container.querySelectorAll('input, textarea').forEach(input => {
+                input.addEventListener('input', (e) => {
+                    const idx = Number(e.target.dataset.cardIdx);
+                    const field = e.target.dataset.field;
+                    workingData.cards[idx][field] = field === 'price' ? Number(e.target.value) || 0 : e.target.value;
+                });
+            });
+        }
+
+        function renderSimulatorEditor() {
+            const container = document.getElementById('tab-simulador');
+            const keys = Object.keys(workingData.simConfig);
+            container.innerHTML = keys.map(key => {
+                const cfg = workingData.simConfig[key];
+                const sampleQty = cfg.defaultVal || cfg.min || 1;
+                const sampleKit = (Number(cfg.kitBase) || 0) + (sampleQty * (Number(cfg.kitPerUnit) || 0));
+                const sampleMao = (Number(cfg.maoBase) || 0) + (sampleQty * (Number(cfg.maoPerUnit) || 0));
+                return `
+                    <div class="glass-card rounded-2xl p-6 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3">
+                            <div>
+                                <h3 class="text-lg font-bold text-white">${escapeHtml(cfg.name)}</h3>
+                                <p class="text-xs text-slate-400">Unidade: ${escapeHtml(cfg.unitPlural)} (padrão no simulador: ${sampleQty} ${escapeHtml(cfg.unitPlural)})</p>
+                            </div>
+                            <div class="text-xs text-slate-300 bg-zeu-dark/80 px-3 py-2 rounded-xl border border-zeu-cyan/20" id="sim-preview-${key}">
+                                Exemplo (${sampleQty} ${escapeHtml(cfg.unitPlural)}): Kit <strong class="text-zeu-cyan">R$ ${sampleKit.toLocaleString('pt-BR')}</strong> • Mão de obra <strong class="text-white">R$ ${sampleMao.toLocaleString('pt-BR')}</strong>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">Kit: Valor Base (R$)</label>
+                                <input type="number" step="1" min="0" data-sim-key="${key}" data-sim-field="kitBase" value="${Number(cfg.kitBase) || 0}"
+                                       class="w-full px-3.5 py-2.5 rounded-xl bg-zeu-dark/90 border border-white/15 text-white text-sm font-semibold focus:outline-none focus:border-zeu-cyan">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">Kit: Por ${escapeHtml(cfg.unitSingular)} (R$)</label>
+                                <input type="number" step="1" min="0" data-sim-key="${key}" data-sim-field="kitPerUnit" value="${Number(cfg.kitPerUnit) || 0}"
+                                       class="w-full px-3.5 py-2.5 rounded-xl bg-zeu-dark/90 border border-white/15 text-white text-sm font-semibold focus:outline-none focus:border-zeu-cyan">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">Mão de Obra: Base (R$)</label>
+                                <input type="number" step="1" min="0" data-sim-key="${key}" data-sim-field="maoBase" value="${Number(cfg.maoBase) || 0}"
+                                       class="w-full px-3.5 py-2.5 rounded-xl bg-zeu-dark/90 border border-white/15 text-white text-sm font-semibold focus:outline-none focus:border-zeu-cyan">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">Mão de Obra: Por ${escapeHtml(cfg.unitSingular)} (R$)</label>
+                                <input type="number" step="1" min="0" data-sim-key="${key}" data-sim-field="maoPerUnit" value="${Number(cfg.maoPerUnit) || 0}"
+                                       class="w-full px-3.5 py-2.5 rounded-xl bg-zeu-dark/90 border border-white/15 text-white text-sm font-semibold focus:outline-none focus:border-zeu-cyan">
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            container.querySelectorAll('input').forEach(input => {
+                input.addEventListener('input', (e) => {
+                    const key = e.target.dataset.simKey;
+                    const field = e.target.dataset.simField;
+                    workingData.simConfig[key][field] = Number(e.target.value) || 0;
+                    const cfg = workingData.simConfig[key];
+                    const sampleQty = cfg.defaultVal || cfg.min || 1;
+                    const sampleKit = (Number(cfg.kitBase) || 0) + (sampleQty * (Number(cfg.kitPerUnit) || 0));
+                    const sampleMao = (Number(cfg.maoBase) || 0) + (sampleQty * (Number(cfg.maoPerUnit) || 0));
+                    const previewEl = document.getElementById(`sim-preview-${key}`);
+                    if (previewEl) {
+                        previewEl.innerHTML = `Exemplo (${sampleQty} ${escapeHtml(cfg.unitPlural)}): Kit <strong class="text-zeu-cyan">R$ ${sampleKit.toLocaleString('pt-BR')}</strong> • Mão de obra <strong class="text-white">R$ ${sampleMao.toLocaleString('pt-BR')}</strong>`;
+                    }
+                });
+            });
+        }
+
+        function renderProductsEditor() {
+            const container = document.getElementById('products-editor-list');
+            container.innerHTML = workingData.products.map((p, idx) => `
+                <div class="glass-card rounded-2xl p-6 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-zeu-cyan uppercase">Equipamento #${idx + 1}</span>
+                        <button type="button" data-remove-prod="${idx}"
+                                class="text-xs text-red-400 hover:text-red-300 font-semibold px-2.5 py-1 rounded-lg bg-red-500/10 border border-red-500/20">
+                            Remover
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">Nome do Equipamento</label>
+                            <input type="text" data-prod-idx="${idx}" data-prod-field="name" value="${escapeHtml(p.name)}"
+                                   class="w-full px-3 py-2 rounded-xl bg-zeu-dark/90 border border-white/15 text-white text-sm focus:outline-none focus:border-zeu-cyan">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">Selo (Badge)</label>
+                            <input type="text" data-prod-idx="${idx}" data-prod-field="badge" value="${escapeHtml(p.badge)}"
+                                   class="w-full px-3 py-2 rounded-xl bg-zeu-dark/90 border border-white/15 text-white text-sm focus:outline-none focus:border-zeu-cyan">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">Categoria</label>
+                            <select data-prod-idx="${idx}" data-prod-field="category"
+                                    class="w-full px-3 py-2 rounded-xl bg-zeu-dark/90 border border-white/15 text-white text-sm focus:outline-none focus:border-zeu-cyan">
+                                <option value="cameras" ${p.category === 'cameras' ? 'selected' : ''}>Câmeras</option>
+                                <option value="perimetro" ${p.category === 'perimetro' ? 'selected' : ''}>Cerca & Perímetro</option>
+                                <option value="alarme" ${p.category === 'alarme' ? 'selected' : ''}>Alarmes</option>
+                                <option value="interfonia" ${p.category === 'interfonia' ? 'selected' : ''}>Interfonia</option>
+                                <option value="redes" ${p.category === 'redes' ? 'selected' : ''}>Redes Wi-Fi</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">Serviço no Simulador</label>
+                            <select data-prod-idx="${idx}" data-prod-field="simService"
+                                    class="w-full px-3 py-2 rounded-xl bg-zeu-dark/90 border border-white/15 text-white text-sm focus:outline-none focus:border-zeu-cyan">
+                                <option value="cameras" ${p.simService === 'cameras' ? 'selected' : ''}>Câmeras CFTV</option>
+                                <option value="cerca" ${p.simService === 'cerca' ? 'selected' : ''}>Cerca Elétrica</option>
+                                <option value="alarme" ${p.simService === 'alarme' ? 'selected' : ''}>Alarme</option>
+                                <option value="interfone" ${p.simService === 'interfone' ? 'selected' : ''}>Interfone</option>
+                                <option value="redes" ${p.simService === 'redes' ? 'selected' : ''}>Redes Wi-Fi</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Especificações (1 por linha)</label>
+                        <textarea rows="3" data-prod-idx="${idx}" data-prod-field="specs"
+                                  class="w-full px-3 py-2 rounded-xl bg-zeu-dark/90 border border-white/15 text-white text-xs focus:outline-none focus:border-zeu-cyan">${escapeHtml((p.specs || []).join('\n'))}</textarea>
+                    </div>
+                </div>
+            `).join('');
+
+            container.querySelectorAll('input, select, textarea').forEach(el => {
+                el.addEventListener('input', (e) => {
+                    const idx = Number(e.target.dataset.prodIdx);
+                    const field = e.target.dataset.prodField;
+                    if (field === 'specs') {
+                        workingData.products[idx].specs = e.target.value
+                            .split('\n')
+                            .map(s => s.trim())
+                            .filter(Boolean);
+                    } else {
+                        workingData.products[idx][field] = e.target.value;
+                    }
+                });
+            });
+
+            container.querySelectorAll('[data-remove-prod]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const idx = Number(e.target.dataset.removeProd);
+                    workingData.products.splice(idx, 1);
+                    renderProductsEditor();
+                });
+            });
+        }
+
+        function renderAllEditors() {
+            renderCardsEditor();
+            renderSimulatorEditor();
+            renderProductsEditor();
+        }
+
+        // Controle das abas
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => {
+                    b.classList.remove('bg-zeu-cyan', 'text-zeu-dark', 'shadow-neon', 'font-bold');
+                    b.classList.add('glass-card', 'text-slate-300', 'font-semibold');
+                });
+                btn.classList.remove('glass-card', 'text-slate-300', 'font-semibold');
+                btn.classList.add('bg-zeu-cyan', 'text-zeu-dark', 'shadow-neon', 'font-bold');
+
+                document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+                document.getElementById(`tab-${btn.dataset.tab}`).classList.remove('hidden');
+            });
+        });
+
+        btnAddProduct.addEventListener('click', () => {
+            workingData.products.push({
+                id: Date.now(),
+                name: 'Novo Equipamento',
+                category: 'cameras',
+                simService: 'cameras',
+                badge: 'Novidade',
+                icon: 'cctv',
+                specs: ['Especificação 1', 'Especificação 2']
+            });
+            renderProductsEditor();
+        });
+
+        btnReset.addEventListener('click', () => {
+            if (!confirm('Restaurar todos os valores e produtos para o padrão original? Lembre-se de clicar em Salvar Alterações depois.')) return;
+            workingData = structuredClone(DEFAULT_PRICING_DATA);
+            renderAllEditors();
+            showToast('Padrões restaurados', 'Clique em "Salvar Alterações" para publicar.');
+        });
+
+        btnSave.addEventListener('click', async () => {
+            if (!firestoreSetDoc || !docRef) return;
+            btnSave.disabled = true;
+            btnSave.classList.add('opacity-60');
+            try {
+                await firestoreSetDoc(docRef, {
+                    ...workingData,
+                    updatedAt: new Date().toISOString()
+                });
+                showToast('Alterações salvas!', 'Os novos preços já estão no ar.');
+            } catch (err) {
+                console.error(err);
+                showToast('Erro ao salvar', 'Verifique suas permissões no Firestore.', true);
+            } finally {
+                btnSave.disabled = false;
+                btnSave.classList.remove('opacity-60');
+            }
+        });
+
+        btnLogout.addEventListener('click', async () => {
+            if (authSignOut && auth) {
+                await authSignOut(auth);
+            }
+        });
+
+        // Inicialização Firebase
+        if (!isFirebaseConfigured()) {
+            setupWarning.classList.remove('hidden');
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                loginError.textContent = 'Configure o arquivo assets/js/firebase-config.js antes de fazer login.';
+                loginError.classList.remove('hidden');
+            });
+        } else {
+            const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js');
+            const { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } = await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js');
+            const { getFirestore, doc, getDoc, setDoc } = await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js');
+
+            const app = initializeApp(firebaseConfig);
+            auth = getAuth(app);
+            db = getFirestore(app);
+            docRef = doc(db, 'config', 'pricing');
+            firestoreSetDoc = setDoc;
+            authSignOut = signOut;
+
+            onAuthStateChanged(auth, async (user) => {
+                if (user) {
+                    loginSection.classList.add('hidden');
+                    dashboardSection.classList.remove('hidden');
+                    btnLogout.classList.remove('hidden');
+                    adminUserEmail.textContent = user.email || 'Admin';
+
+                    try {
+                        const snap = await getDoc(docRef);
+                        if (snap.exists()) {
+                            const data = snap.data();
+                            workingData = {
+                                cards: Array.isArray(data.cards) && data.cards.length ? data.cards : structuredClone(DEFAULT_PRICING_DATA.cards),
+                                simConfig: data.simConfig ? { ...structuredClone(DEFAULT_PRICING_DATA.simConfig), ...data.simConfig } : structuredClone(DEFAULT_PRICING_DATA.simConfig),
+                                products: Array.isArray(data.products) && data.products.length ? data.products : structuredClone(DEFAULT_PRICING_DATA.products)
+                            };
+                        }
+                    } catch (err) {
+                        console.error('Erro ao carregar dados do Firestore:', err);
+                    }
+                    renderAllEditors();
+                    lucide.createIcons();
+                } else {
+                    dashboardSection.classList.add('hidden');
+                    btnLogout.classList.add('hidden');
+                    loginSection.classList.remove('hidden');
+                }
+            });
+
+            loginForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                loginError.classList.add('hidden');
+                btnLogin.disabled = true;
+                btnLogin.textContent = 'Entrando...';
+
+                const email = document.getElementById('login-email').value.trim();
+                const password = document.getElementById('login-password').value;
+
+                try {
+                    await signInWithEmailAndPassword(auth, email, password);
+                } catch (err) {
+                    loginError.textContent = 'E-mail ou senha inválidos.';
+                    loginError.classList.remove('hidden');
+                } finally {
+                    btnLogin.disabled = false;
+                    btnLogin.textContent = 'Entrar no Painel';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
