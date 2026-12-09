@@ -21,41 +21,56 @@ export function isFirebaseConfigured() {
 
 // Valores padrão (usados como fallback caso o Firebase ainda não esteja configurado)
 export const DEFAULT_PRICING_DATA = {
+    banners: [],
     cards: [
-        {
-            id: "manutencao",
-            badge: "Manutenção",
-            title: "Manutenção e Visita Técnica",
-            description: "Diagnóstico de falhas, troca de conectores, reconfiguração de app e ajustes gerais.",
-            price: 120
-        },
         {
             id: "kit_cameras",
             badge: "CFTV Completo",
             title: "Kit Residencial 4 Câmeras",
             description: "4 câmeras HD/Full HD, DVR 4 canais, HD para gravação, fonte, cabeamento e instalação completa.",
-            price: 1490
+            priceLabel: "Instalado a partir de",
+            price: 1490,
+            icon: "cctv",
+            featured: true,
+            featuredLabel: "Mais Procurado",
+            ctaText: "Personalizar no Simulador",
+            simService: "cameras"
         },
         {
             id: "cerca",
             badge: "Perímetro",
             title: "Cerca Elétrica + Central",
             description: "Central de choque com controle, sirene, bateria, hastes, fio inox e placas de advertência.",
-            price: 650
+            priceLabel: "A partir de",
+            price: 650,
+            icon: "zap",
+            featured: false,
+            ctaText: "Simular Metragem",
+            simService: "cerca"
         },
         {
             id: "interfone",
             badge: "Acesso",
             title: "Interfone / Vídeo Porteiro",
             description: "Instalação de porteiro eletrônico ou vídeo porteiro com integração à fechadura elétrica.",
-            price: 280
+            priceLabel: "Instalação a partir de",
+            price: 280,
+            icon: "door-open",
+            featured: false,
+            ctaText: "Simular Instalação",
+            simService: "interfone"
         },
         {
             id: "redes",
             badge: "Conectividade",
             title: "Configuração de Rede e Wi-Fi Mesh",
             description: "Otimização de sinal Wi-Fi, instalação de roteadores Mesh, passagem de cabo de rede e configuração segura para residências e escritórios.",
-            price: 180
+            priceLabel: "A partir de",
+            price: 180,
+            icon: "wifi",
+            featured: false,
+            ctaText: "Simular Pontos de Rede",
+            simService: "redes"
         }
     ],
     simConfig: {
