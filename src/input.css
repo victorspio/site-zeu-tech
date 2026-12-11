@@ -86,3 +86,42 @@ input[type="range"]::-webkit-slider-thumb:hover {
     background-color: #22c55e;
     animation: pulse-ring 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
 }
+
+/* Acessibilidade: Skip Link e foco visível para navegação por teclado (WCAG 2.2) */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 1rem;
+    z-index: 100;
+    padding: 0.75rem 1.25rem;
+    border-radius: 0.75rem;
+    background-color: #00d2ff;
+    color: #030a18;
+    font-weight: 800;
+    font-size: 0.875rem;
+    box-shadow: 0 0 20px rgba(0, 210, 255, 0.55);
+}
+.skip-link:focus {
+    left: 1rem;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+    outline: 2px solid #00d2ff !important;
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+    .pulse-dot::before {
+        animation: none !important;
+    }
+}

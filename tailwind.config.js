@@ -1,6 +1,13 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ["./index.html", "./admin.html"],
+  content: [
+    "./index.html",
+    "./admin.html",
+    "./privacidade.html",
+    "./termos.html",
+    "./cookies.html",
+    "./assets/js/cookie-consent.js"
+  ],
   theme: {
     extend: {
       fontFamily: {

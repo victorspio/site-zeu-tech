@@ -15,8 +15,10 @@
 </head>
 <body class="bg-zeu-dark text-slate-100 font-sans antialiased bg-tech-grid min-h-screen">
 
+    <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
     <!-- Toast de Notificação -->
-    <div id="admin-toast" class="fixed top-6 right-4 z-50 transform translate-x-[120%] transition-transform duration-300 ease-out max-w-sm">
+    <div id="admin-toast" role="status" aria-live="polite" class="fixed top-6 right-4 z-50 transform translate-x-[120%] transition-transform duration-300 ease-out max-w-sm">
         <div class="glass-card rounded-2xl p-4 shadow-neon flex items-center gap-3 border-zeu-cyan/50">
             <div id="admin-toast-icon" class="w-9 h-9 rounded-xl bg-zeu-cyan/20 flex items-center justify-center text-zeu-cyan shrink-0">
                 <i data-lucide="check-circle-2" class="w-5 h-5"></i>
@@ -56,7 +58,7 @@
         </div>
     </header>
 
-    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <main id="conteudo-principal" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
 
         <!-- Aviso se o Firebase ainda não foi configurado -->
         <div id="setup-warning" class="hidden mb-8 p-5 rounded-2xl bg-amber-500/10 border border-amber-400/40 text-amber-200 text-sm space-y-2">
@@ -93,11 +95,14 @@
                         <input id="login-password" type="password" required autocomplete="current-password" placeholder="••••••••"
                                class="w-full px-4 py-3 rounded-xl bg-zeu-dark/90 border border-white/15 text-white text-sm focus:outline-none focus:border-zeu-cyan">
                     </div>
-                    <p id="login-error" class="hidden text-xs text-red-400 bg-red-500/10 border border-red-500/30 rounded-xl px-3 py-2"></p>
+                    <p id="login-error" role="alert" aria-live="assertive" class="hidden text-xs text-red-400 bg-red-500/10 border border-red-500/30 rounded-xl px-3 py-2"></p>
                     <button id="btn-login" type="submit"
                             class="w-full py-3.5 rounded-xl bg-gradient-to-r from-zeu-cyan to-zeu-blue text-zeu-dark font-extrabold text-sm shadow-neon hover:shadow-neon-strong transition-all">
                         Entrar no Painel
                     </button>
+                    <p class="text-[11px] text-slate-300 text-center pt-1">
+                        Acesso restrito ao administrador. Consulte nossa <a href="privacidade.html" class="text-zeu-cyan underline hover:text-white">Política de Privacidade</a>.
+                    </p>
                 </form>
             </div>
         </section>

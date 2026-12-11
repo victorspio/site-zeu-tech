@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Política de Cookies — Zeu Tech</title>
+    <meta name="description" content="Política de Cookies e Armazenamento Local do site Zeu Tech — Instalação e Manutenção.">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#030a18">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="canonical" href="https://zeutech.com.br/cookies.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="bg-zeu-dark text-slate-100 font-sans antialiased bg-tech-grid min-h-screen flex flex-col">
+
+    <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
+    <header class="bg-zeu-dark/90 backdrop-blur-lg border-b border-zeu-cyan/15 sticky top-0 z-40">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <img src="assets/img/logo-zeu-tech.webp" alt="Zeu Tech — Instalação e Manutenção" class="h-11 w-auto shrink-0 object-contain">
+                <div class="leading-none">
+                    <span class="text-xl sm:text-2xl font-black tracking-tight"><span class="text-gradient-cyan">Zeu</span><span class="text-white">Tech</span></span>
+                    <span class="block text-[10px] font-medium tracking-widest uppercase text-zeu-cyan/90 mt-0.5">Instalação e Manutenção</span>
+                </div>
+            </a>
+            <nav aria-label="Navegação secundária" class="flex items-center gap-4 text-xs sm:text-sm font-semibold">
+                <a href="index.html" class="px-4 py-2 rounded-xl glass-card text-slate-200 hover:text-zeu-cyan transition-colors">Voltar ao site</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="conteudo-principal" class="flex-1 max-w-4xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+        <div class="space-y-3">
+            <span class="text-zeu-cyan font-bold text-xs uppercase tracking-widest">Transparência e Controle</span>
+            <h1 class="text-3xl sm:text-4xl font-black text-white">Política de Cookies</h1>
+            <p class="text-sm text-slate-300">Última atualização: 11 de dezembro de 2026.</p>
+        </div>
+
+        <article class="glass-card rounded-3xl p-6 sm:p-10 space-y-8 text-sm sm:text-base text-slate-200 leading-relaxed">
+            <section class="space-y-3">
+                <h2 class="text-xl font-bold text-white">1. O que são cookies e armazenamento local?</h2>
+                <p>Cookies e tecnologias semelhantes (como <code>localStorage</code> e <code>IndexedDB</code>) são pequenos registros salvos no navegador para lembrar preferências do usuário ou manter o funcionamento técnico seguro de uma aplicação web.</p>
+            </section>
+
+            <section class="space-y-3">
+                <h2 class="text-xl font-bold text-white">2. O que este site efetivamente utiliza</h2>
+                <p>Atualmente, o site da <strong>Zeu Tech não utiliza cookies de publicidade, pixels de redes sociais nem ferramentas de rastreamento analítico (como Google Analytics ou Meta Pixel)</strong>.</p>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm mt-3">
+                        <thead>
+                            <tr class="border-b border-zeu-cyan/30 text-zeu-cyan">
+                                <th class="py-3 pr-4">Nome / Tecnologia</th>
+                                <th class="py-3 pr-4">Categoria</th>
+                                <th class="py-3 pr-4">Finalidade</th>
+                                <th class="py-3 pr-4">Duração</th>
+                                <th class="py-3">Fornecedor</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-white/10 text-slate-300">
+                            <tr>
+                                <td class="py-3 pr-4 font-mono text-white">zeu_cookie_consent<br><span class="text-[11px] text-slate-400">(localStorage)</span></td>
+                                <td class="py-3 pr-4">Essencial</td>
+                                <td class="py-3 pr-4">Armazenar a escolha do visitante no banner de cookies para respeitá-la nas próximas visitas.</td>
+                                <td class="py-3 pr-4">Persistente (até limpeza pelo usuário)</td>
+                                <td class="py-3">Zeu Tech (próprio)</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 pr-4 font-mono text-white">firebaseLocalStorageDb<br><span class="text-[11px] text-slate-400">(IndexedDB — apenas em admin.html)</span></td>
+                                <td class="py-3 pr-4">Essencial (Admin)</td>
+                                <td class="py-3 pr-4">Manter a sessão autenticada exclusivamente do administrador na página restrita <code>admin.html</code>.</td>
+                                <td class="py-3 pr-4">Sessão / até logout</td>
+                                <td class="py-3">Google Firebase</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="space-y-3">
+                <h2 class="text-xl font-bold text-white">3. Recursos externos carregados</h2>
+                <p>Para exibir a interface corretamente, o site realiza requisições técnicas a servidores externos de fontes (<strong>Google Fonts</strong>), ícones (<strong>jsDelivr / Lucide</strong>) e leitura de tabela de preços (<strong>Google Cloud Firestore</strong>). Esses serviços não definem cookies de rastreamento publicitário neste site.</p>
+            </section>
+
+            <section class="space-y-4">
+                <h2 class="text-xl font-bold text-white">4. Como gerenciar suas preferências</h2>
+                <p>Você pode alterar ou revogar sua escolha de cookies a qualquer momento clicando no botão abaixo ou configurando o bloqueio diretamente no seu navegador:</p>
+                <button type="button" data-open-cookie-prefs
+                        class="px-5 py-3 rounded-xl bg-gradient-to-r from-zeu-cyan to-zeu-blue text-zeu-dark font-extrabold text-sm shadow-neon hover:shadow-neon-strong transition-all">
+                    Alterar Preferências de Cookies
+                </button>
+            </section>
+        </article>
+    </main>
+
+    <footer class="bg-zeu-dark border-t border-zeu-cyan/20 py-8 text-xs text-slate-300">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>&copy; <span id="legal-year"></span> Zeu Tech — Instalação e Manutenção.</p>
+            <nav aria-label="Links jurídicos" class="flex flex-wrap items-center gap-4">
+                <a href="privacidade.html" class="hover:text-zeu-cyan transition-colors">Privacidade</a>
+                <a href="termos.html" class="hover:text-zeu-cyan transition-colors">Termos de Uso</a>
+                <a href="cookies.html" aria-current="page" class="text-zeu-cyan font-semibold">Política de Cookies</a>
+                <button type="button" data-open-cookie-prefs class="hover:text-zeu-cyan transition-colors underline">Preferências de Cookies</button>
+            </nav>
+        </div>
+    </footer>
+
+    <script>document.getElementById('legal-year').textContent = new Date().getFullYear();</script>
+    <script src="assets/js/cookie-consent.js" defer></script>
+</body>
+</html>

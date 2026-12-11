@@ -79,8 +79,10 @@
 <body
     class="bg-zeu-dark text-slate-100 font-sans antialiased selection:bg-zeu-cyan selection:text-zeu-dark bg-tech-grid">
 
+    <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
     <!-- ==================== NOTIFICAÇÃO TOAST ==================== -->
-    <div id="toast"
+    <div id="toast" role="status" aria-live="polite"
         class="fixed top-24 right-4 z-50 transform translate-x-[120%] transition-transform duration-300 ease-out max-w-sm">
         <div class="glass-card rounded-2xl p-4 shadow-neon flex items-center gap-3 border-zeu-cyan/50">
             <div class="w-9 h-9 rounded-xl bg-zeu-cyan/20 flex items-center justify-center text-zeu-cyan shrink-0">
@@ -113,7 +115,7 @@
                 </a>
 
                 <!-- Menu Desktop -->
-                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+                <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
                     <a href="#inicio" class="hover:text-zeu-cyan transition-colors">Início</a>
                     <a href="#servicos" class="hover:text-zeu-cyan transition-colors">Serviços</a>
                     <a href="#equipamentos" class="hover:text-zeu-cyan transition-colors">Equipamentos</a>
@@ -125,24 +127,24 @@
                 <!-- Botão CTA WhatsApp Desktop + Botão Mobile -->
                 <div class="flex items-center gap-3">
                     <a href="https://wa.me/5588999648656?text=Ol%C3%A1%20Zeu%20Tech!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento."
-                        target="_blank" rel="noopener noreferrer"
+                        target="_blank" rel="noopener noreferrer" aria-label="Solicitar orçamento pelo WhatsApp"
                         class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-zeu-cyan to-zeu-blue text-zeu-dark font-bold text-sm shadow-neon hover:shadow-neon-strong hover:scale-[1.02] transition-all">
-                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <i data-lucide="message-circle" aria-hidden="true" class="w-4 h-4"></i>
                         <span>WhatsApp</span>
                     </a>
 
                     <!-- Botão Menu Mobile -->
-                    <button id="mobile-menu-btn"
+                    <button id="mobile-menu-btn" type="button"
                         class="lg:hidden p-2.5 rounded-xl glass-card text-zeu-cyan hover:bg-zeu-cyan/10 transition-colors"
-                        aria-label="Abrir menu">
-                        <i data-lucide="menu" class="w-6 h-6" id="menu-icon"></i>
+                        aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobile-menu">
+                        <i data-lucide="menu" aria-hidden="true" class="w-6 h-6" id="menu-icon"></i>
                     </button>
                 </div>
             </div>
         </div>
 
         <!-- Menu Mobile Dropdown -->
-        <div id="mobile-menu"
+        <nav id="mobile-menu" aria-label="Navegação móvel"
             class="hidden lg:hidden bg-zeu-navy/95 backdrop-blur-xl border-b border-zeu-cyan/20 px-4 pt-2 pb-6 space-y-2">
             <a href="#inicio"
                 class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-zeu-cyan/10 hover:text-zeu-cyan font-medium">Início</a>
@@ -166,10 +168,10 @@
                     <span>Falar no WhatsApp: (88) 9 9964-8656</span>
                 </a>
             </div>
-        </div>
+        </nav>
     </header>
 
-    <main>
+    <main id="conteudo-principal">
         <!-- ==================== 2. HERO SECTION ==================== -->
         <section id="inicio" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
             <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -707,20 +709,26 @@
                                 </div>
 
                                 <div class="my-6 text-center">
-                                    <span class="text-xs text-slate-400 uppercase font-semibold">Investimento
+                                    <span class="text-xs text-slate-300 uppercase font-semibold">Investimento
                                         Estimado</span>
-                                    <div class="text-3xl sm:text-4xl font-black text-gradient-cyan mt-1" id="res-price">
+                                    <div class="text-3xl sm:text-4xl font-black text-gradient-cyan mt-1" id="res-price" aria-live="polite">
                                         R$ 1.490</div>
-                                    <p class="text-[11px] text-slate-400 mt-1.5">*Valor aproximado sujeito à avaliação
+                                    <p class="text-[11px] text-slate-300 mt-1.5">*Valor aproximado sujeito à avaliação
                                         técnica no local.</p>
                                 </div>
                             </div>
 
-                            <a id="sim-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer"
-                                class="w-full py-4 px-5 rounded-xl bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-400 hover:to-emerald-500 text-white font-extrabold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-lg transition-all hover:scale-[1.02]">
-                                <i data-lucide="message-circle" class="w-5 h-5"></i>
-                                <span>Enviar Orçamento no WhatsApp</span>
-                            </a>
+                            <div class="space-y-2.5">
+                                <a id="sim-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer"
+                                    class="w-full py-4 px-5 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white font-extrabold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-lg transition-all hover:scale-[1.02]">
+                                    <i data-lucide="message-circle" aria-hidden="true" class="w-5 h-5"></i>
+                                    <span>Enviar Orçamento no WhatsApp</span>
+                                </a>
+                                <p class="text-[11px] text-slate-300 text-center leading-relaxed">
+                                    Nenhum dado pessoal é salvo neste site. Ao clicar, você será direcionado ao WhatsApp para atendimento, conforme nossa
+                                    <a href="privacidade.html" class="text-zeu-cyan underline hover:text-white">Política de Privacidade</a>.
+                                </p>
+                            </div>
                         </div>
 
                     </div>
@@ -773,7 +781,7 @@
                     </div>
                 </div>
 
-                <!-- Depoimentos -->
+                <!-- Depoimentos (ATENÇÃO: revisar e substituir por avaliações reais e autorizadas de clientes verificáveis — art. 37 CDC) -->
                 <div class="text-center max-w-2xl mx-auto mb-10 reveal">
                     <span class="text-zeu-cyan font-bold text-xs sm:text-sm tracking-widest uppercase">Quem Contrata
                         Recomenda</span>
@@ -1028,22 +1036,25 @@
 
             </div>
 
-            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <div class="pt-8 flex flex-col lg:flex-row items-center justify-between gap-4 text-xs text-slate-300">
                 <p>&copy; <span id="current-year"></span> Zeu Tech — Instalação e Manutenção. Todos os direitos
                     reservados.</p>
-                <div class="flex items-center gap-4">
-                    <p>Segurança Eletrônica • CFTV • Cercas • Alarmes • Redes</p>
-                    <a href="admin.html" class="text-slate-600 hover:text-zeu-cyan transition-colors">Admin</a>
-                </div>
+                <nav aria-label="Links jurídicos e administrativos" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+                    <a href="privacidade.html" class="hover:text-zeu-cyan transition-colors">Política de Privacidade</a>
+                    <a href="termos.html" class="hover:text-zeu-cyan transition-colors">Termos de Uso</a>
+                    <a href="cookies.html" class="hover:text-zeu-cyan transition-colors">Política de Cookies</a>
+                    <button type="button" data-open-cookie-prefs class="hover:text-zeu-cyan transition-colors underline">Preferências de Cookies</button>
+                    <a href="admin.html" class="text-slate-400 hover:text-zeu-cyan transition-colors">Área Admin</a>
+                </nav>
             </div>
         </div>
     </footer>
 
     <!-- ==================== BOTÃO FLUTUANTE DO WHATSAPP ==================== -->
     <a href="https://wa.me/5588999648656?text=Ol%C3%A1%20Zeu%20Tech!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento."
-        target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp"
-        class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-green-500 hover:bg-green-400 text-white flex items-center justify-center shadow-[0_0_25px_rgba(34,197,94,0.6)] hover:scale-110 transition-all">
-        <i data-lucide="message-circle" class="w-7 h-7"></i>
+        target="_blank" rel="noopener noreferrer" aria-label="Falar com a Zeu Tech no WhatsApp"
+        class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white flex items-center justify-center shadow-[0_0_25px_rgba(16,185,129,0.55)] hover:scale-110 transition-all">
+        <i data-lucide="message-circle" aria-hidden="true" class="w-7 h-7"></i>
     </a>
 
     <!-- ==================== JAVASCRIPT INTERATIVO ==================== -->
@@ -1053,6 +1064,23 @@
             if (window.lucide && typeof window.lucide.createIcons === 'function') {
                 window.lucide.createIcons();
             }
+        }
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function sanitizeUrl(url, allowDataImage = false) {
+            const val = String(url ?? '').trim();
+            if (!val) return '';
+            if (allowDataImage && /^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(val)) return val;
+            if (/^(https?:\/\/|#|\/|assets\/)/i.test(val)) return val;
+            return '';
         }
 
         // ==================== ANIMAÇÃO SUAVE AO ROLAR ====================
@@ -1078,12 +1106,16 @@
         const mobileLinks = document.querySelectorAll('.mobile-link');
 
         mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+            mobileMenuBtn.setAttribute('aria-label', isHidden ? 'Abrir menu de navegação' : 'Fechar menu de navegação');
         });
 
         mobileLinks.forEach(link => {
             link.addEventListener('click', () => {
                 mobileMenu.classList.add('hidden');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                mobileMenuBtn.setAttribute('aria-label', 'Abrir menu de navegação');
             });
         });
 
@@ -1163,37 +1195,50 @@
 
         function renderProducts(filter = 'todos') {
             const filtered = filter === 'todos' ? products : products.filter(p => p.category === filter);
-            productsGrid.innerHTML = filtered.map(p => `
+            productsGrid.innerHTML = filtered.map(p => {
+                const safeImg = sanitizeUrl(p.image, true);
+                const safeName = escapeHtml(p.name);
+                const safeBadge = escapeHtml(p.badge);
+                const safeIcon = escapeHtml(p.icon || 'cctv');
+                const safeService = escapeHtml(p.simService || 'cameras');
+                return `
                 <div class="glass-card rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-neon">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-5">
-                            <span class="px-3 py-1 rounded-full bg-zeu-cyan/15 text-zeu-cyan text-[11px] font-bold uppercase tracking-wide">${p.badge}</span>
+                            <span class="px-3 py-1 rounded-full bg-zeu-cyan/15 text-zeu-cyan text-[11px] font-bold uppercase tracking-wide">${safeBadge}</span>
                             <div class="w-10 h-10 rounded-xl bg-zeu-dark border border-zeu-cyan/20 flex items-center justify-center text-zeu-cyan">
-                                <i data-lucide="${p.icon || 'cctv'}" class="w-5 h-5"></i>
+                                <i data-lucide="${safeIcon}" aria-hidden="true" class="w-5 h-5"></i>
                             </div>
                         </div>
-                        ${p.image ? `
+                        ${safeImg ? `
                         <div class="mb-5 h-44 flex items-center justify-center">
-                            <img src="${p.image}" alt="${p.name}" loading="lazy" class="max-h-full max-w-full object-contain drop-shadow-[0_14px_24px_rgba(0,210,255,0.25)] transition-transform duration-300 hover:-translate-y-1">
+                            <img src="${safeImg}" alt="${safeName}" loading="lazy" class="max-h-full max-w-full object-contain drop-shadow-[0_14px_24px_rgba(0,210,255,0.25)] transition-transform duration-300 hover:-translate-y-1">
                         </div>
                         ` : ''}
-                        <h3 class="text-lg font-bold text-white mb-3">${p.name}</h3>
+                        <h3 class="text-lg font-bold text-white mb-3">${safeName}</h3>
                         <ul class="space-y-2 mb-6">
-                            ${p.specs.map(spec => `
+                            ${(p.specs || []).map(spec => `
                                 <li class="flex items-start gap-2 text-xs text-slate-300">
-                                    <i data-lucide="check" class="w-4 h-4 text-zeu-cyan shrink-0 mt-0.5"></i>
-                                    <span>${spec}</span>
+                                    <i data-lucide="check" aria-hidden="true" class="w-4 h-4 text-zeu-cyan shrink-0 mt-0.5"></i>
+                                    <span>${escapeHtml(spec)}</span>
                                 </li>
                             `).join('')}
                         </ul>
                     </div>
-                    <button type="button" onclick="includeProductInSimulator('${p.simService}', '${p.name}')"
+                    <button type="button" data-include-service="${safeService}" data-include-name="${safeName}"
                             class="w-full py-3 rounded-xl bg-zeu-dark/80 hover:bg-zeu-cyan text-zeu-cyan hover:text-zeu-dark border border-zeu-cyan/30 font-bold text-sm transition-all flex items-center justify-center gap-2">
-                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                        <i data-lucide="plus-circle" aria-hidden="true" class="w-4 h-4"></i>
                         <span>Incluir no Orçamento</span>
                     </button>
                 </div>
-            `).join('');
+            `;
+            }).join('');
+
+            productsGrid.querySelectorAll('[data-include-service]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    includeProductInSimulator(btn.dataset.includeService, btn.dataset.includeName);
+                });
+            });
             safeCreateIcons();
         }
 
@@ -1335,7 +1380,9 @@
             simQtyMax.textContent = cfg.max;
 
             simBtns.forEach(btn => {
-                if (btn.dataset.service === serviceKey) {
+                const isSelected = btn.dataset.service === serviceKey;
+                btn.setAttribute('aria-pressed', String(isSelected));
+                if (isSelected) {
                     btn.classList.add('bg-zeu-cyan/20', 'border-zeu-cyan', 'text-white');
                     btn.classList.remove('border-white/10', 'bg-zeu-dark/60', 'text-slate-300');
                 } else {
@@ -1382,19 +1429,27 @@
 
         // ==================== FAQ ACORDEÃO ====================
         const faqTriggers = document.querySelectorAll('.faq-trigger');
-        faqTriggers.forEach(trigger => {
+        faqTriggers.forEach((trigger, idx) => {
+            const content = trigger.nextElementSibling;
+            const panelId = `faq-panel-${idx + 1}`;
+            trigger.setAttribute('type', 'button');
+            trigger.setAttribute('aria-expanded', 'false');
+            trigger.setAttribute('aria-controls', panelId);
+            if (content) content.id = panelId;
+
             trigger.addEventListener('click', () => {
-                const content = trigger.nextElementSibling;
                 const icon = trigger.querySelector('svg');
                 const isOpen = !content.classList.contains('hidden');
 
                 // Fechar todos os outros
                 document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
+                document.querySelectorAll('.faq-trigger').forEach(t => t.setAttribute('aria-expanded', 'false'));
                 document.querySelectorAll('.faq-trigger svg').forEach(i => i.classList.remove('rotate-180'));
 
                 if (!isOpen) {
                     content.classList.remove('hidden');
-                    icon.classList.add('rotate-180');
+                    trigger.setAttribute('aria-expanded', 'true');
+                    if (icon) icon.classList.add('rotate-180');
                 }
             });
         });
@@ -1413,37 +1468,43 @@
 
             grid.innerHTML = cards.map(card => {
                 const isFeatured = Boolean(card.featured);
-                const iconName = card.icon || 'shield-check';
-                const priceLabel = card.priceLabel || (isFeatured ? 'Instalado a partir de' : 'A partir de');
-                const ctaText = card.ctaText || (card.simService ? 'Simular Orçamento' : 'Solicitar no WhatsApp');
-                const ctaHref = card.simService
+                const iconName = escapeHtml(card.icon || 'shield-check');
+                const priceLabel = escapeHtml(card.priceLabel || (isFeatured ? 'Instalado a partir de' : 'A partir de'));
+                const ctaText = escapeHtml(card.ctaText || (card.simService ? 'Simular Orçamento' : 'Solicitar no WhatsApp'));
+                const safeTitle = escapeHtml(card.title || '');
+                const safeDesc = escapeHtml(card.description || '');
+                const safeBadge = escapeHtml(card.badge || 'Serviço');
+                const safeFeatLabel = escapeHtml(card.featuredLabel || 'Mais Procurado');
+                const safeImg = sanitizeUrl(card.image, true);
+                const safeService = escapeHtml(card.simService || '');
+                const ctaHref = safeService
                     ? '#simulador'
                     : `https://wa.me/5588999648656?text=${encodeURIComponent(`Olá Zeu Tech! Gostaria de saber mais sobre: ${card.title || 'serviço'}.`)}`;
-                const ctaAttrs = card.simService
-                    ? `onclick="selectSimulatorService('${card.simService}')"`
+                const ctaAttrs = safeService
+                    ? `data-card-sim="${safeService}"`
                     : `target="_blank" rel="noopener noreferrer"`;
 
                 return `
-                    <div data-price-card="${card.id || ''}"
+                    <div data-price-card="${escapeHtml(card.id || '')}"
                         class="${isFeatured
                             ? 'relative rounded-3xl p-7 bg-gradient-to-b from-zeu-card to-zeu-navy border-2 border-zeu-cyan shadow-neon flex flex-col justify-between reveal active'
                             : 'glass-card rounded-3xl p-7 flex flex-col justify-between reveal active'}">
                         ${isFeatured ? `
                         <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-zeu-cyan text-zeu-dark text-xs font-black uppercase tracking-wider">
-                            ${card.featuredLabel || 'Mais Procurado'}
+                            ${safeFeatLabel}
                         </span>` : ''}
                         <div>
                             <div class="flex items-center justify-between mb-4 ${isFeatured ? 'mt-1' : ''}">
-                                <span data-card-badge class="px-3 py-1 rounded-full ${isFeatured ? 'bg-zeu-cyan/20' : 'bg-zeu-cyan/15'} text-zeu-cyan text-xs font-bold">${card.badge || 'Serviço'}</span>
-                                <i data-lucide="${iconName}" class="w-5 h-5 text-zeu-cyan"></i>
+                                <span data-card-badge class="px-3 py-1 rounded-full ${isFeatured ? 'bg-zeu-cyan/20' : 'bg-zeu-cyan/15'} text-zeu-cyan text-xs font-bold">${safeBadge}</span>
+                                <i data-lucide="${iconName}" aria-hidden="true" class="w-5 h-5 text-zeu-cyan"></i>
                             </div>
-                            ${card.image ? `
+                            ${safeImg ? `
                             <div data-card-image-wrap class="mb-4 h-44 flex items-center justify-center">
-                                <img data-card-image src="${card.image}" alt="${card.title || ''}" loading="lazy"
+                                <img data-card-image src="${safeImg}" alt="${safeTitle}" loading="lazy"
                                     class="max-h-full max-w-full object-contain drop-shadow-[0_14px_24px_rgba(0,210,255,0.25)] transition-transform duration-300 hover:-translate-y-1">
                             </div>` : ''}
-                            <h3 data-card-title class="text-xl font-bold text-white">${card.title || ''}</h3>
-                            <p data-card-desc class="${isFeatured ? 'text-slate-300' : 'text-slate-400'} text-sm mt-2">${card.description || ''}</p>
+                            <h3 data-card-title class="text-xl font-bold text-white">${safeTitle}</h3>
+                            <p data-card-desc class="${isFeatured ? 'text-slate-300' : 'text-slate-400'} text-sm mt-2">${safeDesc}</p>
                             <div class="my-6">
                                 <span class="text-xs ${isFeatured ? 'text-zeu-cyan' : 'text-slate-400'} uppercase font-semibold">${priceLabel}</span>
                                 <div data-card-price class="${isFeatured ? 'text-4xl' : 'text-3xl'} font-black text-white mt-1">${formatCardPriceHtml(card.price)}</div>
@@ -1458,6 +1519,10 @@
                     </div>
                 `;
             }).join('');
+
+            grid.querySelectorAll('[data-card-sim]').forEach(link => {
+                link.addEventListener('click', () => selectSimulatorService(link.dataset.cardSim));
+            });
 
             safeCreateIcons();
         }
@@ -1485,13 +1550,17 @@
 
             section.classList.remove('hidden');
             track.innerHTML = validBanners.map(b => {
+                const safeImg = sanitizeUrl(b.image, true);
+                if (!safeImg) return '';
+                const safeAlt = escapeHtml(b.title || 'Promoção Zeu Tech');
+                const safeLink = sanitizeUrl(b.link, false);
                 const imgHtml = `
                     <div class="w-full shrink-0 aspect-[3/1] max-h-[420px] bg-zeu-dark/80 overflow-hidden">
-                        <img src="${b.image}" alt="${b.title || 'Promoção Zeu Tech'}" loading="lazy" class="w-full h-full object-cover">
+                        <img src="${safeImg}" alt="${safeAlt}" loading="lazy" class="w-full h-full object-cover">
                     </div>`;
-                if (b.link) {
-                    const isExternal = /^https?:\/\//i.test(b.link);
-                    return `<a href="${b.link}" ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : ''} class="block w-full shrink-0">${imgHtml}</a>`;
+                if (safeLink) {
+                    const isExternal = /^https?:\/\//i.test(safeLink);
+                    return `<a href="${escapeHtml(safeLink)}" ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : ''} aria-label="${safeAlt}" class="block w-full shrink-0">${imgHtml}</a>`;
                 }
                 return imgHtml;
             }).join('');
@@ -1599,6 +1668,8 @@
             }
         }
     </script>
+    <!-- Banner e Gerenciador de Consentimento de Cookies -->
+    <script src="assets/js/cookie-consent.js" defer></script>
 </body>
 
 </html>
