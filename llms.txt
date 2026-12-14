@@ -4,14 +4,16 @@
 
 ## Sobre o site
 - Site oficial: https://zeutech.com.br/
+- CNPJ: 66.819.439/0001-59
+- Endereço / Cidade: Jerônimo Batista, Nº 4516 — Tabuleiro do Norte, CE
 - WhatsApp / Telefone: (88) 9 9964-8656 (https://wa.me/5588999648656)
+- Horário de atendimento: Segunda a Sexta, 08h às 18h; Sábado, 08h às 12h
 - Instagram: @zeu_tech (https://instagram.com/zeu_tech)
 
 ## Área de Atendimento (Ceará)
-- Limoeiro do Norte
 - Tabuleiro do Norte
+- Limoeiro do Norte
 - Morada Nova
-- São João do Aruaru
 - Alto Santo
 - Jaguaribara
 
@@ -29,3 +31,4 @@
 - [Valores Estimativos](https://zeutech.com.br/#valores)
 - [Simulador de Orçamento](https://zeutech.com.br/#simulador)
 - [Dúvidas Frequentes](https://zeutech.com.br/#duvidas)
+- [Contato, Horários e Mapa](https://zeutech.com.br/#contato)
