@@ -1238,7 +1238,6 @@
     </a>
 
     <!-- ==================== JAVASCRIPT INTERATIVO ==================== -->
-    <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
     <script>
         function safeCreateIcons() {
@@ -1275,11 +1274,8 @@
 
         document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-        // Inicializar ícones Lucide (compatível com script defer)
         // Inicializar ícones Lucide
         safeCreateIcons();
-        window.addEventListener('DOMContentLoaded', safeCreateIcons);
-        window.addEventListener('load', safeCreateIcons);
         document.addEventListener('DOMContentLoaded', safeCreateIcons);
 
         // Ano atual no rodapé
@@ -1397,7 +1393,6 @@
                         </div>
                         ${safeImg ? `
                         <div class="mb-5 h-44 flex items-center justify-center">
-                            <img src="${safeImg}" alt="${safeName} — equipamento instalado pela Zeu Tech" width="320" height="176" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain drop-shadow-[0_14px_24px_rgba(0,210,255,0.25)] transition-transform duration-300 hover:-translate-y-1">
                             <img src="${safeImg}" alt="${safeName} — equipamento instalado pela Zeu Tech" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain drop-shadow-[0_14px_24px_rgba(0,210,255,0.25)] transition-transform duration-300 hover:-translate-y-1">
                         </div>
                         ` : ''}
@@ -1686,7 +1681,6 @@
                             </div>
                             ${safeImg ? `
                             <div data-card-image-wrap class="mb-4 h-44 flex items-center justify-center">
-                                <img data-card-image src="${safeImg}" alt="${safeTitle} — serviço Zeu Tech" width="320" height="176" loading="lazy" decoding="async"
                                 <img data-card-image src="${safeImg}" alt="${safeTitle} — serviço Zeu Tech" loading="lazy" decoding="async"
                                     class="max-h-full max-w-full object-contain drop-shadow-[0_14px_24px_rgba(0,210,255,0.25)] transition-transform duration-300 hover:-translate-y-1">
                             </div>` : ''}
