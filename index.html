@@ -1502,6 +1502,32 @@
         const optKitLabel = document.getElementById('opt-kit-label');
         const optMaoLabel = document.getElementById('opt-mao-label');
 
+        function trackAnalytics(eventName, params) {
+            if (window.ZeuAnalytics && typeof window.ZeuAnalytics.track === 'function') {
+                window.ZeuAnalytics.track(eventName, params);
+            }
+        }
+
+        function getSimulatorEventData() {
+            const cfg = simConfig[currentSimService];
+            const qty = parseInt(simQtyInput.value, 10);
+            const mode = document.querySelector('input[name="equip-mode"]:checked').value;
+            const unitText = qty === 1 ? cfg.unitSingular : cfg.unitPlural;
+            const total = mode === 'kit'
+                ? cfg.kitBase + (qty * cfg.kitPerUnit)
+                : cfg.maoBase + (qty * cfg.maoPerUnit);
+            return {
+                service_key: currentSimService,
+                service_name: cfg.name,
+                quantity: qty,
+                quantity_text: `${qty} ${unitText}`,
+                equipment_mode: mode === 'kit' ? 'kit_completo' : 'somente_mao_de_obra',
+                product_name: selectedProductName || 'padrao',
+                currency: 'BRL',
+                value: total
+            };
+        }
+
         function updateSimulatorUI() {
             const cfg = simConfig[currentSimService];
             const qty = parseInt(simQtyInput.value, 10);
@@ -1548,7 +1574,7 @@
             document.getElementById('sim-whatsapp-btn').href = waUrl;
         }
 
-        function selectSimulatorService(serviceKey, keepProduct = false) {
+        function selectSimulatorService(serviceKey, keepProduct = false, trackSource = 'card_valores') {
             currentSimService = serviceKey;
             if (!keepProduct) selectedProductName = '';
 
@@ -1573,20 +1599,34 @@
             });
 
             updateSimulatorUI();
+
+            if (trackSource) {
+                trackAnalytics('simulador_servico_selecionado', {
+                    ...getSimulatorEventData(),
+                    source: trackSource
+                });
+            }
         }
 
         function includeProductInSimulator(serviceKey, productName) {
             selectedProductName = productName;
-            selectSimulatorService(serviceKey, true);
+            selectSimulatorService(serviceKey, true, false);
+            trackAnalytics('simulador_equipamento_incluido', {
+                ...getSimulatorEventData(),
+                source: 'catalogo_equipamentos'
+            });
             showToast('Equipamento incluído!', `${productName} adicionado ao simulador.`);
             document.getElementById('simulador').scrollIntoView({ behavior: 'smooth' });
         }
 
         simBtns.forEach(btn => {
-            btn.addEventListener('click', () => selectSimulatorService(btn.dataset.service));
+            btn.addEventListener('click', () => selectSimulatorService(btn.dataset.service, false, 'simulador'));
         });
 
         simQtyInput.addEventListener('input', updateSimulatorUI);
+        simQtyInput.addEventListener('change', () => {
+            trackAnalytics('simulador_quantidade_alterada', getSimulatorEventData());
+        });
 
         equipRadios.forEach(radio => {
             radio.addEventListener('change', () => {
@@ -1602,11 +1642,34 @@
                     optKitLabel.classList.add('border-white/10', 'bg-zeu-dark/60');
                 }
                 updateSimulatorUI();
+                trackAnalytics('simulador_modalidade_alterada', getSimulatorEventData());
             });
         });
 
-        // Inicializar simulador
-        selectSimulatorService('cameras');
+        document.getElementById('sim-whatsapp-btn').addEventListener('click', () => {
+            const data = getSimulatorEventData();
+            trackAnalytics('simulador_enviar_whatsapp', data);
+            trackAnalytics('whatsapp_click', {
+                location: 'simulador',
+                service_name: data.service_name,
+                quantity_text: data.quantity_text,
+                equipment_mode: data.equipment_mode,
+                value: data.value,
+                currency: 'BRL'
+            });
+            trackAnalytics('generate_lead', {
+                method: 'whatsapp',
+                lead_source: 'simulador_orcamento',
+                service_name: data.service_name,
+                quantity_text: data.quantity_text,
+                equipment_mode: data.equipment_mode,
+                value: data.value,
+                currency: 'BRL'
+            });
+        });
+
+        // Inicializar simulador (sem disparar evento artificial no carregamento)
+        selectSimulatorService('cameras', false, false);
 
         // ==================== FAQ ACORDEÃO ====================
         const faqTriggers = document.querySelectorAll('.faq-trigger');

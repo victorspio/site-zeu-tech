@@ -1,6 +1,8 @@
 (function () {
     const STORAGE_KEY = 'zeu_cookie_consent';
     const CONSENT_VERSION = 1;
+    const GA_MEASUREMENT_ID = 'G-QX06DPXSXC';
+    let gaLoaded = false;
 
     function getStoredConsent() {
         try {
@@ -14,6 +16,77 @@
         return null;
     }
 
+    function clearAnalyticsCookies() {
+        try {
+            const cookies = document.cookie ? document.cookie.split(';') : [];
+            const hostname = window.location.hostname;
+            const domainParts = hostname ? hostname.split('.') : [];
+            const domains = [''];
+            if (hostname) {
+                domains.push(hostname, '.' + hostname);
+                if (domainParts.length >= 2) {
+                    const rootDomain = domainParts.slice(-2).join('.');
+                    domains.push(rootDomain, '.' + rootDomain);
+                }
+            }
+            cookies.forEach((rawCookie) => {
+                const name = rawCookie.split('=')[0].trim();
+                if (!name || (!name.startsWith('_ga') && name !== '_gid' && !name.startsWith('_gat'))) return;
+                domains.forEach((dom) => {
+                    const domainAttr = dom ? `; domain=${dom}` : '';
+                    document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${domainAttr}; SameSite=Lax`;
+                });
+            });
+        } catch (_) {}
+    }
+
+    function loadGoogleAnalytics() {
+        window['ga-disable-' + GA_MEASUREMENT_ID] = false;
+
+        if (!gaLoaded) {
+            gaLoaded = true;
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+            window.gtag('consent', 'default', {
+                analytics_storage: 'granted',
+                ad_storage: 'denied',
+                ad_user_data: 'denied',
+                ad_personalization: 'denied'
+            });
+            window.gtag('js', new Date());
+            window.gtag('config', GA_MEASUREMENT_ID, {
+                anonymize_ip: true
+            });
+
+            const script = document.createElement('script');
+            script.async = true;
+            script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_MEASUREMENT_ID)}`;
+            document.head.appendChild(script);
+        } else if (typeof window.gtag === 'function') {
+            window.gtag('consent', 'update', {
+                analytics_storage: 'granted'
+            });
+        }
+    }
+
+    function disableGoogleAnalytics() {
+        window['ga-disable-' + GA_MEASUREMENT_ID] = true;
+        if (typeof window.gtag === 'function') {
+            window.gtag('consent', 'update', {
+                analytics_storage: 'denied'
+            });
+        }
+        clearAnalyticsCookies();
+    }
+
+    function applyAnalyticsConsent(record) {
+        if (record && record.analytics) {
+            loadGoogleAnalytics();
+        } else {
+            disableGoogleAnalytics();
+        }
+    }
+
     function saveConsent(prefs) {
         const record = {
             version: CONSENT_VERSION,
@@ -25,6 +98,7 @@
         try {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(record));
         } catch (_) {}
+        applyAnalyticsConsent(record);
         window.dispatchEvent(new CustomEvent('zeu:consent-updated', { detail: record }));
         return record;
     }
@@ -37,6 +111,48 @@
             return Boolean(c && c[category]);
         }
     };
+
+    window.ZeuAnalytics = {
+        id: GA_MEASUREMENT_ID,
+        track: (eventName, params) => {
+            if (!eventName || !window.ZeuConsent.has('analytics')) return;
+            if (typeof window.gtag === 'function') {
+                window.gtag('event', eventName, params || {});
+            }
+        }
+    };
+
+    // Aplica consentimento previamente salvo (só carrega o GA4 se o usuário já aceitou)
+    applyAnalyticsConsent(getStoredConsent());
+
+    // Rastreamento automático de cliques nos botões/links do WhatsApp (somente se analytics estiver autorizado)
+    function detectWhatsAppLocation(link) {
+        if (link.closest('#mobile-menu')) return 'menu_mobile';
+        if (link.closest('header')) return 'header';
+        if (link.closest('#inicio')) return 'hero';
+        if (link.closest('#valores')) return 'card_valores';
+        if (link.closest('#avaliacoes')) return 'avaliacoes';
+        if (link.closest('#contato')) return 'contato';
+        if (link.closest('footer')) return 'rodape';
+        if (link.classList.contains('fixed')) return 'botao_flutuante';
+        return 'geral';
+    }
+
+    document.addEventListener('click', (event) => {
+        const link = event.target && event.target.closest ? event.target.closest('a[href*="wa.me/"]') : null;
+        if (!link || link.id === 'sim-whatsapp-btn') return;
+        const location = detectWhatsAppLocation(link);
+        const linkText = (link.textContent || link.getAttribute('aria-label') || 'WhatsApp').replace(/\s+/g, ' ').trim().slice(0, 80);
+        window.ZeuAnalytics.track('whatsapp_click', {
+            location,
+            link_text: linkText,
+            page_path: window.location.pathname
+        });
+        window.ZeuAnalytics.track('generate_lead', {
+            method: 'whatsapp',
+            lead_source: location
+        });
+    });
 
     function buildUI() {
         const wrapper = document.createElement('div');
@@ -107,7 +223,7 @@
                         <label class="p-4 rounded-2xl bg-zeu-dark/80 border border-white/10 flex items-start justify-between gap-4 cursor-pointer">
                             <div>
                                 <span class="block text-sm font-bold text-white">Estatísticas / Analytics</span>
-                                <span class="block text-xs text-slate-300 mt-0.5">Atualmente inativo. Caso seja habilitado no futuro, só carregará com sua autorização.</span>
+                                <span class="block text-xs text-slate-300 mt-0.5">Google Analytics 4 (GA4) para medir acessos e uso do simulador. Só carrega após a sua autorização.</span>
                             </div>
                             <input id="zeu-pref-analytics" type="checkbox" class="mt-1 w-4 h-4 accent-zeu-cyan shrink-0">
                         </label>
